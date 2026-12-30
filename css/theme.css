@@ -1,0 +1,85 @@
+/* Design tokens shared by every screen. Four brand colors; every other tone below is a tint or shade of them. */
+@font-face { font-family: 'Do Hyeon'; src: url(../fonts/DoHyeon-korean.sub.woff2) format('woff2'); font-display: block; unicode-range: U+1100-11FF, U+3130-318F, U+AC00-D7A3; }
+@font-face { font-family: 'Do Hyeon'; src: url(../fonts/DoHyeon-latin.sub.woff2) format('woff2'); font-display: block; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF, U+25A0-25FF, U+2605-2606, U+2713, U+2715; }
+
+:root {
+  --ink: #16115E;
+  --indigo: #3730AA;
+  --coral: #FF653F;
+  --gold: #FFC85C;
+
+  --ink-dk: #0E0A42;
+  --ink-lt: #1D186F;
+  --indigo-dk: #241C8A;
+  --indigo-hi: #6C65D1;
+  --indigo-lt: #8F8AD6;
+  --indigo-pale: #C9C6EE;
+  --coral-hi: #FF9A7A;
+  --coral-dk: #B33A4B;
+  --gold-hi: #FFE3A6;
+  --gold-dk: #F29A48;
+
+  --text: #FFF3DC;
+  --text-2: #D8D3F0;
+  --text-3: #9A95DB;
+
+  --r3: #FFC85C;
+
+  --cut: 10px;
+  --edge: 3px;
+  --lift: 6px;
+
+  --backdrop: rgba(14, 10, 66, .78);
+  --focus: #FFF3DC;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+
+  --cjk: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --ff: 'Do Hyeon', var(--cjk);
+  --ff-sm: system-ui, -apple-system, 'Segoe UI', var(--cjk);
+  --ff-num: 'Do Hyeon', var(--cjk);
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  /* Faceted outline: top-left and bottom-right corners cut. Used by the ::before/::after pair in components.css. */
+  --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+  --shape-out: polygon(calc(var(--cut) + var(--edge)) 0, 100% 0, 100% calc(100% - var(--cut) - var(--edge)), calc(100% - var(--cut) - var(--edge)) 100%, 0 100%, 0 calc(var(--cut) + var(--edge)));
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; }
+body {
+  font: 15px/22px var(--ff-sm);
+  color: var(--text);
+  background: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis-weight: none;
+}
+button { font: inherit; color: inherit; }
+h1, h2, h3, h4, p { margin: 0; font-weight: 400; }
+.hidden { display: none !important; }
+/* Korean breaks between words; Portuguese uses a crisp unified bold display font so accents match cleanly. */
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(pt) { --ff: 'Segoe UI', 'Bahnschrift', system-ui, sans-serif; }
+:lang(pt) h1, :lang(pt) h2, :lang(pt) h3, :lang(pt) .btn, :lang(pt) .card .t, :lang(pt) .tag, :lang(pt) .lv-sub, :lang(pt) .burst, :lang(pt) #banner, :lang(pt) #bossname { font-weight: 800; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Do Hyeon has proportional digits, so changing numbers get one fixed-width cell per digit. */
+.digit { display: inline-block; width: .56em; text-align: center; font-style: normal; }
+
+svg.i { display: inline-block; flex: none; vertical-align: middle; width: 20px; height: 20px; }
+svg.i2 { width: 32px; height: 32px; }
+svg.i3 { width: 48px; height: 48px; }
+svg.i4 { width: 64px; height: 64px; }
+
+.wordmark { display: flex; justify-content: center; font-size: 56px; line-height: 0; }
+.wordmark img { width: 2.9em; height: auto; filter: drop-shadow(0 5px 0 var(--ink-dk)); }
+@media (max-width: 640px), (max-height: 520px) { .wordmark { font-size: 48px; } }
+@media (max-height: 600px) { .wordmark { font-size: 40px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

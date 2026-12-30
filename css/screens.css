@@ -1,0 +1,67 @@
+/* In-run reward screens: level up and chest. */
+.burst { font: 38px/44px var(--ff); color: var(--gold); paint-order: stroke fill; -webkit-text-stroke: 6px var(--ink); text-shadow: 0 4px 0 var(--ink); text-align: center; }
+.lv-head { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.lv-sub { padding: 2px 18px; font: 15px/22px var(--ff); color: var(--text); background: var(--ink); text-align: center; clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+.hintline { --cut: 8px; --lift: 3px; --c: var(--coral); --fg: var(--ink); margin: 0 0 4px; padding: 4px 18px; font: 15px/22px var(--ff); text-align: center; }
+#cards { display: flex; justify-content: center; align-items: stretch; gap: 20px; width: 100%; }
+#cards .card { flex: 1 1 0; min-width: 0; max-width: 248px; min-height: 250px; margin-block: var(--edge) calc(var(--edge) + var(--lift)); animation: cardIn .34s var(--ease) both; }
+#cards .card .key { position: absolute; right: 10px; top: 10px; }
+#cards .card .ic { width: 68px; height: 68px; }
+#cards .card .t { font-size: 20px; }
+#cards .card .lvpips { margin-top: auto; padding-top: 4px; }
+#cards .card.new { --rc: var(--gold); }
+#cards .card.new .tag { background: var(--gold); }
+#cards .card.tome { --rc: #5FE0FF; }
+#cards .card.tome .tag { background: #5FE0FF; color: var(--ink); }
+#cards .card.stat { --rc: var(--indigo-lt); }
+#cards .card.up { --rc: var(--coral); }
+#cards .card.up .tag { background: var(--coral); }
+#cards.banish .card { --rc: var(--coral-dk); filter: saturate(.6); }
+.lv-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+body.touch #cards .key { display: none; }
+
+#chestSlot { --cut: 26px; --lift: 8px; --back: var(--rc); display: grid; place-items: center; width: 168px; height: 168px; flex: none; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); --c: var(--ink-lt); }
+#chestSlot svg.i4 { width: 112px; height: 112px; }
+#chestSlot.done { animation: slotDone .35s var(--ease); }
+#chestCard { --cut: 18px; --lift: 8px; --back: var(--rc); --c: var(--ink-lt); display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: min(300px, 100%); max-width: min(420px, 100%); padding: 18px 28px; margin: var(--edge) var(--edge) calc(var(--edge) + var(--lift)); text-align: center; animation: cardIn .3s var(--ease) both; }
+#chestRarity { padding: 0 16px; background: var(--ink); color: var(--rc); font: 15px/24px var(--ff); clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+#chestName { font: 26px/30px var(--ff); }
+#chestDesc { color: var(--text-2); }
+#chestBtn { min-width: 200px; }
+
+@media (max-width: 640px) {
+  #cards { flex-direction: column; align-items: center; gap: 6px; }
+  #cards .card { flex: none; width: calc(100% - 2 * var(--edge)); max-width: 420px; min-height: 0; display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 3px 14px; align-content: center; padding: 12px; }
+  #cards .card .ic { grid-row: 1 / span 4; width: 60px; height: 60px; align-self: center; }
+  #cards .card > .tag, #cards .card > .t, #cards .card > .d, #cards .card > .lvpips { grid-column: 2; }
+  .burst { font-size: 32px; line-height: 38px; }
+}
+@media (max-height: 520px) and (min-width: 641px) {
+  #levelup .sheet.bare { gap: 8px; }
+  #levelup .burst { font-size: 26px; line-height: 30px; }
+  .lv-sub { display: none; }
+  #cards { gap: 14px; }
+  #cards .card { min-height: 0; padding: 10px 12px; gap: 4px; margin-block: var(--edge) calc(var(--edge) + 6px); --lift: 5px; }
+  #cards .card .ic { width: 44px; height: 44px; }
+  #cards .card .ic svg { width: 32px; height: 32px; }
+  #cards .card .t { font-size: 17px; line-height: 20px; }
+  #cards .card .d { font-size: 13px; line-height: 17px; }
+  #chest .sheet.bare { gap: 8px; }
+  #chestSlot { width: 104px; height: 104px; }
+  #chestSlot svg.i4 { width: 72px; height: 72px; }
+  #chestCard { padding: 10px 20px; gap: 4px; }
+}
+/* Short phones: all three cards and both buttons should fit without scrolling. */
+@media (max-width: 640px) and (max-height: 700px) {
+  #levelup .sheet.bare { gap: 8px; }
+  #levelup .burst { font-size: 26px; line-height: 30px; }
+  .lv-sub { display: none; }
+  #cards { gap: 2px; }
+  #cards .card { --lift: 4px; grid-template-columns: 42px minmax(0, 1fr); gap: 1px 10px; padding: 8px 10px; margin-block: var(--edge) calc(var(--edge) + 4px); }
+  #cards .card .ic { width: 42px; height: 42px; }
+  #cards .card .ic svg { width: 30px; height: 30px; }
+  #cards .card .t { font-size: 16px; line-height: 20px; }
+  #cards .card .d { font-size: 13px; line-height: 16px; }
+  #cards .card .tag { font-size: 12px; line-height: 18px; }
+  #cards .card .lvpips u { height: 6px; }
+}

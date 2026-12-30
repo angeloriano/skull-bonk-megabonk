@@ -1,0 +1,62 @@
+import en from './en.js';
+import ko from './ko.js';
+import ms from './ms.js';
+import pt from './pt.js';
+import zh from './zh.js';
+
+const DICTS = { pt, en, ko, zh, ms };
+const HTML_LANG = { pt: 'pt-BR', ko: 'ko', en: 'en', zh: 'zh-Hans', ms: 'ms' };
+
+export const LANGS = [
+  { id: 'pt', label: 'Português (BR)' },
+  { id: 'en', label: 'English' },
+  { id: 'ko', label: '한국어' },
+  { id: 'zh', label: '简体中文' },
+  { id: 'ms', label: 'Bahasa Melayu' },
+];
+
+let lang = 'pt';
+const missing = new Set();
+
+const lookup = (dict, key) => key.split('.').reduce((o, k) => (o == null ? undefined : o[k]), dict);
+
+function fill(text, params) {
+  return text.replace(/\{(\w+)\}/g, (_, k) => (params[k] ?? ''));
+}
+
+export function t(key, params) {
+  let v = lookup(DICTS[lang], key) ?? lookup(DICTS.pt, key) ?? lookup(DICTS.en, key);
+  if (v === undefined) {
+    if (!missing.has(key)) { missing.add(key); console.warn('[i18n] missing', lang, key); }
+    return key;
+  }
+  return params && typeof v === 'string' ? fill(v, params) : v;
+}
+
+export const getLang = () => lang;
+
+export function detectLang(saved) {
+  if (DICTS[saved]) return saved;
+  return 'pt';
+}
+
+export function applyDom(root = document) {
+  root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  root.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
+  root.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+}
+
+export function setLang(id) {
+  lang = DICTS[id] ? id : 'pt';
+  document.documentElement.lang = HTML_LANG[lang];
+  applyDom();
+  dispatchEvent(new Event('langchange'));
+}
+
+// Turns `fields` of a data entry into getters that read `<prefix>.<id>.<field>` in the current language.
+export function localize(entry, prefix, fields = ['name', 'desc']) {
+  for (const f of fields) {
+    Object.defineProperty(entry, f, { get: () => t(`${prefix}.${entry.id}.${f}`), enumerable: true, configurable: true });
+  }
+  return entry;
+}

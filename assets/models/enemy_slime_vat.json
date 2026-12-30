@@ -1,0 +1,33 @@
+{
+  "texture": "enemy_slime_vat.bin",
+  "format": "float32 RGBA, row = frame, column = vertex (_VATINDEX)",
+  "vertexCount": 210,
+  "frameCount": 32,
+  "triangles": 323,
+  "clips": {
+    "Run": {
+      "start": 0,
+      "frames": 12,
+      "fps": 24,
+      "loop": true
+    },
+    "Attack": {
+      "start": 12,
+      "frames": 20,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.9069879651069641,
+      0.0,
+      -0.8351024389266968
+    ],
+    "max": [
+      0.9272342324256897,
+      1.7467913627624512,
+      1.223056674003601
+    ]
+  }
+}

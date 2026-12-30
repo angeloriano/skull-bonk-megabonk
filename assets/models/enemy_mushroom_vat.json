@@ -1,0 +1,33 @@
+{
+  "texture": "enemy_mushroom_vat.bin",
+  "format": "float32 RGBA, row = frame, column = vertex (_VATINDEX)",
+  "vertexCount": 776,
+  "frameCount": 32,
+  "triangles": 1307,
+  "clips": {
+    "Run": {
+      "start": 0,
+      "frames": 12,
+      "fps": 24,
+      "loop": true
+    },
+    "Attack": {
+      "start": 12,
+      "frames": 20,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.5757700204849243,
+      -0.07877577096223831,
+      -0.6287336349487305
+    ],
+    "max": [
+      0.5735394358634949,
+      1.2392507791519165,
+      1.060409665107727
+    ]
+  }
+}

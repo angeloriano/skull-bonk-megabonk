@@ -1,0 +1,9 @@
+_site/
+__pycache__/
+*.blend1
+.claude/settings.local.json
+.snaps/
+.venv/
+node_modules/
+dist-pc/
+*.log

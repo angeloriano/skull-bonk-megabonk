@@ -1,0 +1,33 @@
+{
+  "texture": "enemy_troll_vat.bin",
+  "format": "float32 RGBA, row = frame, column = vertex (_VATINDEX)",
+  "vertexCount": 848,
+  "frameCount": 32,
+  "triangles": 1432,
+  "clips": {
+    "Run": {
+      "start": 0,
+      "frames": 12,
+      "fps": 24,
+      "loop": true
+    },
+    "Attack": {
+      "start": 12,
+      "frames": 20,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "bounds": {
+    "min": [
+      -1.0223559141159058,
+      -0.3418963551521301,
+      -0.3642641007900238
+    ],
+    "max": [
+      0.8467885255813599,
+      1.8195269107818604,
+      1.2469998598098755
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "texture": "enemy_ghost_vat.bin",
+  "format": "float32 RGBA, row = frame, column = vertex (_VATINDEX)",
+  "vertexCount": 548,
+  "frameCount": 32,
+  "triangles": 908,
+  "clips": {
+    "Run": {
+      "start": 0,
+      "frames": 12,
+      "fps": 24,
+      "loop": true
+    },
+    "Attack": {
+      "start": 12,
+      "frames": 20,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.642645001411438,
+      0.12053442001342773,
+      -0.716055154800415
+    ],
+    "max": [
+      0.7100000381469727,
+      1.6877415180206299,
+      1.2053686380386353
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "texture": "enemy_dullahan_vat.bin",
+  "format": "float32 RGBA, row = frame, column = vertex (_VATINDEX)",
+  "vertexCount": 822,
+  "frameCount": 32,
+  "triangles": 1448,
+  "clips": {
+    "Run": {
+      "start": 0,
+      "frames": 12,
+      "fps": 24,
+      "loop": true
+    },
+    "Attack": {
+      "start": 12,
+      "frames": 20,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "bounds": {
+    "min": [
+      -0.7620438933372498,
+      -0.1310596913099289,
+      -0.493710994720459
+    ],
+    "max": [
+      0.6366041898727417,
+      1.6928081512451172,
+      0.9893702268600464
+    ]
+  }
+}
