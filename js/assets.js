@@ -12,8 +12,8 @@ import { toonFrom } from './fx/toon.js';
 import { createProgress, fractionOf } from './loadprogress.js';
 
 const BASE = 'assets/models/';
-const WEIGHTS = { map: 5, heroes: 3, king: 1, pickups: 1, vats: 3, mapData: 1, portraits: 1, fx: 1 };
-const MODELS = { king: 'goblin_king.glb', pickups: 'pickups.glb' };
+const WEIGHTS = { map: 5, heroes: 3, king: 1, anubis: 1, infernal: 1, portals: 1, pickups: 1, vats: 3, mapData: 1, portraits: 1, fx: 1 };
+const MODELS = { king: 'goblin_king.glb', anubis: 'boss_anubis.glb', infernal: 'boss_infernal.glb', portals: 'portals.glb', pickups: 'pickups.glb' };
 
 function toToon(root) {
   const cache = new Map();

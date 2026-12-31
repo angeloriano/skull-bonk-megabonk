@@ -27,7 +27,8 @@ import { WEAPON_BY_ID } from './weapons/index.js';
 import { gemSfx, sfx } from './audio/sfx.js';
 
 const MEAT_CHANCE = 0.004, MAGNET_CHANCE = 0.003, CHEST_CHANCE = 0.0025, COIN_CHANCE = 0.28;
-const LEVEL_DELAY = 0.4, FINAL_AT = 600, CHEST_UI_DELAY = 0.8, WIN_DELAY = 3;
+const LEVEL_DELAY = 0.4, CHEST_UI_DELAY = 0.8, WIN_DELAY = 3;
+const TAG_SECRET = 3;
 const COMBO_STEP = 25;
 const MILESTONES = [100, 250, 500, 1000, 2000, 3500, 5000];
 const SWARM_AT = [180, 360, 540];
@@ -117,7 +118,7 @@ export function createFlow(w, onRunEnd) {
       dropGems(x, z, T.xp);
       if (Math.random() < COIN_CHANCE) pickups.dropCoin(x, z, 1, groundAt);
     }
-    w.events.onTaggedDeath(enemies.tag[k], enemies.grp[k]);
+    w.events.onTaggedDeath(enemies.tag[k], enemies.grp[k], x, z);
     if (T.deathCloud) { enemies.addCloud(x, z); sfx('spores', { x, z }); }
     const luck = 1 + U.luck * 0.5;
     if (Math.random() < MEAT_CHANCE) pickups.dropMeat(x, z, groundAt);
@@ -148,25 +149,45 @@ export function createFlow(w, onRunEnd) {
   }
 
   function bossName() {
+    const kind = boss.kind || MAP_BY_ID[S.mapId]?.bossKind || 'king';
     if (boss.final) return t(`boss.${S.mapId}Final`) || t('boss.final');
-    return boss.n > 1 ? t('boss.nameN', { n: boss.n }) : t('boss.name');
+    return t(`boss.stage_${kind}`, { n: S.stage }) || (boss.n > 1 ? t('boss.nameN', { n: boss.n }) : t('boss.name'));
+  }
+
+  function spawnStageBoss(portal = null) {
+    if (S.stageBossSpawned || boss.on) return;
+    S.stageBossSpawned = true;
+    const final = S.stage >= S.maxStages;
+    if (final) S.finalBoss = true;
+    const kind = MAP_BY_ID[S.mapId]?.bossKind ?? 'king';
+    w.events.consumeBossPortal();
+    boss.spawn(S, map.meta.playableBounds - 8, final, kind, portal ? [portal.x, portal.z] : null);
+    if (S.bossCurse > 0) {
+      const guards = Math.min(4, 2 + S.bossCurse);
+      for (let i = 0; i < guards; i++) {
+        const a = (i / guards) * Math.PI * 2;
+        enemies.spawn(S, boss.x + Math.cos(a) * 6, boss.z + Math.sin(a) * 6, Math.min(9, 4 + S.stage * 2), true);
+      }
+    }
+    logMark('boss', S.t);
+    showBossBar(bossName());
+    showBanner(t(final ? 'banner.bossFinal' : 'banner.boss'), true);
   }
 
   function updateBoss(dt) {
-    if (!S.finalBoss && S.t >= FINAL_AT && boss.state === 'gone') {
-      S.finalBoss = true;
-      boss.spawn(S, map.meta.playableBounds - 8, true);
-      logMark('boss', S.t);
-      showBossBar(bossName());
-      showBanner(t('banner.bossFinal'), true);
-    } else if (S.t >= S.nextBoss && boss.state === 'gone' && (S.t < FINAL_AT - 30 || S.endless)) {
-      boss.spawn(S, map.meta.playableBounds - 8);
-      logMark('boss', S.t);
-      S.nextBoss += S.endless ? 90 : 120;
-      showBossBar(bossName());
-      showBanner(t('banner.boss'), true);
+    if (S.endless) {
+      if (S.t >= S.nextBoss && boss.state === 'gone') {
+        const kind = MAP_BY_ID[S.mapId]?.bossKind ?? 'king';
+        boss.spawn(S, map.meta.playableBounds - 8, true, kind);
+        logMark('boss', S.t);
+        S.nextBoss += 90;
+        showBossBar(bossName());
+        showBanner(t('banner.boss'), true);
+      }
+    } else if (!S.stageBossSpawned && S.stageT >= S.stageLimit && boss.state === 'gone') {
+      spawnStageBoss(null);
     }
-    boss.update(dt, S, groundAt, bossHurt);
+    boss.update(dt, S, groundAt, bossHurt, w.shots);
     if (boss.on && boss.hp <= 0) killBoss();
     if (boss.on) setBossHp(boss.hp / boss.max);
   }
@@ -186,8 +207,63 @@ export function createFlow(w, onRunEnd) {
     for (let i = 0; i < 8; i++) pickups.dropCoin(boss.x, boss.z, 5, groundAt);
     for (let i = 0; i < 3; i++) pickups.dropMeat(boss.x + (Math.random() - 0.5) * 3, boss.z + (Math.random() - 0.5) * 3, groundAt);
     chests.drop(boss.x + 1.5, boss.z); chests.drop(boss.x - 1.5, boss.z);
+    if (S.portalBonus) chests.drop(boss.x, boss.z + 1.6);
+    for (let i = 0; i < Math.min(2, S.bossCurse || 0); i++) {
+      chests.drop(boss.x + (i ? -1.4 : 1.4), boss.z - 1.5);
+    }
     showBanner(t(final ? 'banner.bossFinalDown' : 'banner.bossDown'), true);
-    if (final && !S.endless && !S.dead) startVictory();
+    if (S.endless) return;
+    if (final && !S.dead) {
+      startVictory();
+    } else if (S.stage < S.maxStages && !S.dead) {
+      S.stagePortalOpen = true;
+      w.events.openStagePortal(boss.x, boss.z);
+      after(1.3, () => { if (!S.dead && S.stagePortalOpen) showBanner(t('banner.portalStageOpen'), true); });
+    }
+  }
+
+  function advanceStage() {
+    if (S.dead || S.stage >= S.maxStages) return;
+    S.stage++;
+    S.stageT = 0;
+    S.stageBossSpawned = false;
+    S.stagePortalOpen = false;
+    S.portalBonus = false;
+    S.bossCurse = 0;
+    S.inv = 2.2;
+    S.kbx = S.kbz = 0;
+    S.x = 0; S.z = 0; S.y = groundAt(0, 0);
+    S.hp = Math.min(S.maxHp, S.hp + Math.round(S.maxHp * 0.3));
+    enemies.clear();
+    w.shots.clear();
+    pickups.clear();
+    w.chests.clear();
+    boss.resetStage();
+    w.events.clear();
+    hideBossBar();
+    sfx('levelup');
+    fx.post?.flash([1, 0.9, 0.5], 0.45);
+    levelUp(S.x, S.y, S.z);
+    showBanner(t('banner.stageEnter', { stage: S.stage, max: S.maxStages }), true);
+  }
+
+  function triggerSecret(sa) {
+    const tp = S.mapId === 'desert' ? 9 : S.mapId === 'volcano' ? 8 : 4;
+    const k = enemies.spawn(S, sa.x + 2.5, sa.z + 2.5, tp, true);
+    if (k >= 0) {
+      enemies.tag[k] = TAG_SECRET;
+      enemies.scale[k] *= 1.55;
+      enemies.maxHp[k] = enemies.hp[k] = enemies.maxHp[k] * 2.6;
+    }
+    showBanner(t(`banner.secret_${S.mapId}`), true);
+  }
+
+  function secretDone(x, z) {
+    chests.drop(x, z);
+    dropGems(x, z, 45, 1.8);
+    for (let i = 0; i < 8; i++) pickups.dropCoin(x, z, 5, groundAt);
+    showBanner(t('banner.secretCleared'), true);
+    sfx('challenge_done');
   }
 
   function startVictory() {
@@ -314,6 +390,8 @@ export function createFlow(w, onRunEnd) {
 
   return {
     reset() { swarmIdx = 0; unlockT = 0; },
+    activateBossPortal(bp) { S.portalBonus = true; spawnStageBoss(bp); },
+    advanceStage, triggerSecret, secretDone,
     checkUnlocks, hurtPlayer, enemyHurt, onEnemyDeath, onRevive, update, checkLevel, openChest, heal, discoverWeapons,
   };
 }

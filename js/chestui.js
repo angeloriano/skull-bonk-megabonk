@@ -48,21 +48,23 @@ export function showChestReward(reward, onDone) {
   spin();
 }
 
-// Arrows at the screen edge pointing at chests that are off screen.
+// Arrows at the screen edge pointing at off-screen chests and active portals.
 const arrows = [];
 const tmp = new THREE.Vector3();
-export function updateChestArrows(chests, camera, w, h) {
+export function updateChestArrows(chests, camera, w, h, extras = []) {
+  const targets = [...chests.filter(c => c && c.landed), ...extras];
   const box = $('arrows');
-  while (arrows.length < chests.length) {
+  while (arrows.length < targets.length) {
     const el = document.createElement('div');
     el.className = 'arrow';
     box.appendChild(el);
     arrows.push(el);
   }
   arrows.forEach((el, i) => {
-    const c = chests[i];
-    if (!c || !c.landed) { el.style.display = 'none'; return; }
-    tmp.set(c.x, c.y + 1, c.z).project(camera);
+    const c = targets[i];
+    if (!c) { el.style.display = 'none'; return; }
+    el.className = 'arrow' + (c.arrowKind ? ' ' + c.arrowKind : '');
+    tmp.set(c.x, (c.y ?? 0) + 1.5, c.z).project(camera);
     const behind = tmp.z > 1;
     let x = behind ? -tmp.x : tmp.x, y = behind ? -tmp.y : tmp.y;
     if (!behind && Math.abs(x) < 0.95 && Math.abs(y) < 0.9) { el.style.display = 'none'; return; }

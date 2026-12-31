@@ -15,8 +15,6 @@ export function pop(node, ms = 240, scale = 1.2) {
   node.animate([{ scale }, { scale: 1 }], { duration: ms, easing: EASE_OUT });
 }
 
-const GOAL_SECONDS = 600;
-
 const digits = text => String(text).replace(/\d/g, '<i class="digit">$&</i>');
 
 const HP_SHAKE = [{ translate: '0 0' }, { translate: '-7px 2px' }, { translate: '6px -3px' }, { translate: '-4px 2px' }, { translate: '0 0' }];
@@ -69,11 +67,27 @@ export function updateHud(S) {
   if (changed('hpText', hp + ' / ' + S.maxHp)) el('hpnum').innerHTML = digits(shown.hpText);
   if (changed('shield', S.shield > 0)) el('hptext').classList.toggle('shield', shown.shield);
   const sec = Math.floor(S.t);
+  const stageSec = Math.floor(S.stageT || 0), stageLim = S.stageLimit || 240;
   if (changed('sec', sec)) {
     el('timer').innerHTML = digits(fmt(sec));
-    el('timer').classList.toggle('final', sec >= GOAL_SECONDS - 30 && sec < GOAL_SECONDS);
-    fill('goalFill', sec / GOAL_SECONDS);
-    el('goal').classList.toggle('done', sec >= GOAL_SECONDS);
+  }
+  const goalKey = `${S.stage}:${stageSec}:${S.stageBossSpawned ? 1 : 0}:${S.endless ? 1 : 0}`;
+  if (changed('goal', goalKey)) {
+    el('timer').classList.toggle('final', !S.stageBossSpawned && !S.endless && stageSec >= stageLim - 25 && stageSec < stageLim);
+    fill('goalFill', stageSec / stageLim);
+    el('goal').classList.toggle('done', Boolean(S.stageBossSpawned || S.endless));
+  }
+  const stageKey = `${S.stage}/${S.maxStages}/${S.endless ? 1 : 0}`;
+  if (changed('stage', stageKey)) {
+    const sb = el('stageBadge');
+    if (sb) sb.textContent = S.endless ? t('hud.endless') : t('hud.stage', { n: S.stage || 1, max: S.maxStages || 1 });
+  }
+  if (changed('curse', S.bossCurse || 0)) {
+    const cb = el('curseBadge');
+    if (cb) {
+      cb.classList.toggle('hidden', !S.bossCurse);
+      if (S.bossCurse) cb.textContent = t('hud.curse', { n: S.bossCurse });
+    }
   }
   if (changed('kills', S.kills)) {
     el('killCount').innerHTML = digits(S.kills);

@@ -62,9 +62,9 @@ export default {
     volcano: { name: 'Cratera Infernal', desc: 'Obsidiana e rios de magma que queimam ao pisar! Inimigos +30% PV · Almas 1.6×' },
   },
   tier: {
-    1: { name: 'Normal', desc: 'Hordas padrão · Recompensas 1.0×' },
-    2: { name: 'Frenesi', desc: '+38% enxames · +35% PV inimigo · Almas 1.5×' },
-    3: { name: 'Bonk Supremo', desc: '+85% enxames · +75% PV inimigo · Almas 2.2×' },
+    1: { name: 'Normal', desc: '1 Estágio · Hordas padrão · Recompensas 1.0×' },
+    2: { name: 'Frenesi', desc: '2 Estágios · +38% enxames · +35% PV · Almas 1.5×' },
+    3: { name: 'Bonk Supremo', desc: '3 Estágios + Chefão Final · +85% enxames · Almas 2.2×' },
   },
   pause: { title: 'Pausado', abandonTitle: 'Abandonar partida?', abandonDesc: 'Você ainda manterá os Fragmentos de Alma conquistados até aqui.' },
   settings: {
@@ -83,7 +83,7 @@ export default {
       'Motor 3D: three.js (Licença MIT)',
     ],
   },
-  hud: { lv: 'NV {n}', combo: 'COMBO' },
+  hud: { lv: 'NV {n}', combo: 'COMBO', stage: 'ESTÁGIO {n}/{max}', endless: 'INFINITO', curse: 'MALDIÇÃO ×{n}' },
   levelup: {
     sub: 'Escolha uma melhoria',
     title: 'Subiu de Nível!', reroll: 'Rolar ({n})', banish: 'Banir ({n})', banishCancel: 'Cancelar Banimento',
@@ -130,13 +130,18 @@ export default {
   codex: { chars: 'Personagens', monsters: 'Monstros', weapons: 'Armas & Magias', items: 'Relíquias', unknown: '???' },
   banner: {
     boss: 'Chefe se aproximando!', bossFinal: 'CHEFÃO FINAL!', bossDown: 'Chefe derrotado!', bossFinalDown: 'CHEFÃO FINAL DERROTADO!',
+    portalStageOpen: 'PORTAL DO PRÓXIMO ESTÁGIO ABERTO!', stageEnter: 'ESTÁGIO {stage} / {max}',
+    curseActive: 'MALDIÇÃO DO CHEFE ×{n}! (+Baús)',
+    secret_valley: 'ARBUSTO SUSPEITO DESPERTOU!', secret_desert: 'ASSASSINO DAS DUNAS EMBOSCOU VOCÊ!', secret_volcano: 'GOLEM DE OBSIDIANA DESPERTOU!',
+    secretCleared: 'SEGREDO CONCLUÍDO! (+Baú & Ouro)',
     kills: '{n} abatidos!', revive: 'Ressuscitado!', treasureGot: 'Tesouro capturado!', treasureGoblin: 'Um Goblin do Tesouro apareceu!',
     vortex: 'Vórtice de Almas!', shrine: '{name}!', ring: 'Cercado!', swarm: 'ENXAME DE MONSTROS!',
     charUnlocked: 'PERSONAGEM DESBLOQUEADO: {name}!',
   },
   boss: {
     name: 'Rei Goblin', nameN: 'Rei Goblin #{n}', final: 'Rei Goblin Furioso',
-    valleyFinal: 'Rei Goblin Furioso', desertFinal: 'Faraó Goblin das Dunas', volcanoFinal: 'Senhor Infernal das Cinzas',
+    stage_king: 'Rei Goblin (Estágio {n})', stage_anubis: 'Guardião Anúbis (Estágio {n})', stage_infernal: 'Arauto de Magma (Estágio {n})',
+    valleyFinal: 'Rei Goblin Furioso', desertFinal: 'Faraó Anúbis das Dunas', volcanoFinal: 'Senhor Infernal das Cinzas',
   },
   region: {
     plaza: 'Praça da Encruzilhada', castle: 'Cidade do Castelo', forest: 'Floresta Encantada', swamp: 'Pântano Amaldiçoado', highlands: 'Terras Altas',

@@ -53,6 +53,11 @@ export function createMinimap(canvas, label, initialMap) {
       timer = REDRAW;
       g.drawImage(base, 0, 0);
       for (const s of w.events.shrines) if (!s.used) marker(s.x, s.z, SHRINE_ICONS[s.kind] ?? 'star');
+      const { bossPortal, stagePortal, curseShrine, secretAltar } = w.events;
+      if (curseShrine && !curseShrine.used && curseShrine.seen) marker(curseShrine.x, curseShrine.z, 'skullbomb', 15);
+      if (secretAltar && !secretAltar.used && secretAltar.seen) marker(secretAltar.x, secretAltar.z, 'clover', 15);
+      if (bossPortal && !bossPortal.used && bossPortal.seen) marker(bossPortal.x, bossPortal.z, 'skull', 18);
+      if (stagePortal && stagePortal.active) marker(stagePortal.x, stagePortal.z, 'swirl', 20);
       for (const c of w.chests.list) marker(c.x, c.z, 'chest');
       if (w.boss.on) marker(w.boss.x, w.boss.z, 'crown', BOSS_MARKER);
       const [px, py] = toPx(S.x, S.z);

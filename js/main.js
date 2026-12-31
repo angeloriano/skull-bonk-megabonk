@@ -95,18 +95,27 @@ const w = {
   player: createPlayer(A.heroes[currentHeroModel] ?? A.skeleton, view.scene),
   enemies: createEnemies(A.vats, view.scene, mapProxy),
   shots: createShots(view.scene, model('dullahan_head', 'guard_skull')),
-  boss: createBoss(A.king, view.scene),
+  boss: createBoss({ king: A.king, anubis: A.anubis, infernal: A.infernal }, view.scene),
   pickups: createPickups(view.scene, A.pickups.scene),
 };
 w.enemies.cap = isTouch ? 400 : 1000;
 w.weapons = createArsenal({ scene: view.scene, model, enemies: w.enemies, boss: w.boss, map: mapProxy, S, U });
 const flow = createFlow(w, won => endRun(won ? 'win' : 'lose'));
 w.chests = createChests(view.scene, model('chest'), mapProxy, c => flow.openChest(c));
-w.events = createEvents(view.scene, mapProxy, w.enemies, model('urn', 'chest'), {
+w.events = createEvents(view.scene, mapProxy, w.enemies, model('urn', 'chest'), A.portals?.scene, {
   heal: amount => flow.heal(amount),
   bless: s => flow.openChest({ x: s.x, y: s.y, z: s.z }),
   greed: () => { S.greedMul = (S.greedMul || 1) + 0.25; U.xpMul *= 1.2; U.goldMul *= 1.25; },
   magnet: () => { w.pickups.vacuumAll(); sfx('magnet'); showBanner(t('banner.vortex')); },
+  activateBossPortal: bp => flow.activateBossPortal(bp),
+  enterNextStage: () => transit('iris', () => flow.advanceStage()),
+  curseBoss: () => {
+    S.bossCurse = (S.bossCurse || 0) + 1;
+    showBanner(t('banner.curseActive', { n: S.bossCurse }), true);
+    fx.post?.flash([0.85, 0.15, 0.35], 0.35);
+  },
+  triggerSecret: sa => flow.triggerSecret(sa),
+  secretDone: (x, z) => flow.secretDone(x, z),
   breakUrn: u => {
     recordStat('totalUrns', 1);
     flow.checkUnlocks();
@@ -191,6 +200,14 @@ function reset() {
   S.charId = ch.id;
   S.mapId = mapDef.id;
   S.tier = tierDef.id;
+  S.stage = 1;
+  S.maxStages = tierDef.stages ?? 1;
+  S.stageLimit = tierDef.stageSec ?? 240;
+  S.stageT = 0;
+  S.stageBossSpawned = false;
+  S.stagePortalOpen = false;
+  S.bossCurse = 0;
+  S.portalBonus = false;
   S.enemyHpMul = mapDef.enemyHpMul * tierDef.hpMul;
   S.enemySpdMul = mapDef.enemySpdMul * tierDef.spdMul;
   S.enemyDmgMul = mapDef.enemyDmgMul * tierDef.dmgMul;
@@ -239,6 +256,7 @@ function trackRegion() {
 
 function update(dt) {
   S.t += dt;
+  S.stageT += dt;
   trackRegion();
   w.player.move(dt, S, U, readMove(dt), input.camYaw, mapProxy);
   w.enemies.spawnTick(dt, S);
@@ -303,7 +321,12 @@ function frame(now) {
   view.post.update(realDt, now * 0.001);
   view.post.render();
   updateDmgNums(S.paused ? 0 : realDt, view.camera, view.cssW, view.cssH);
-  updateChestArrows(w.chests.list, view.camera, view.cssW, view.cssH);
+  const arrowExtras = [];
+  if (w.events.stagePortal?.active) arrowExtras.push({ x: w.events.stagePortal.x, y: w.events.stagePortal.y, z: w.events.stagePortal.z, arrowKind: 'portal' });
+  else if (w.events.bossPortal && !w.events.bossPortal.used && w.events.bossPortal.seen && !S.stageBossSpawned) {
+    arrowExtras.push({ x: w.events.bossPortal.x, y: w.events.bossPortal.y, z: w.events.bossPortal.z, arrowKind: 'bossportal' });
+  }
+  updateChestArrows(w.chests.list, view.camera, view.cssW, view.cssH, arrowExtras);
   minimap.update(realDt, S, w);
   direct(realDt, phase, S, w.boss, input.camYaw);
   debug?.stats(realDt, performance.now() - t0);

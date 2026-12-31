@@ -3,9 +3,9 @@ import { fx } from '../fx/index.js';
 import { COLORS } from '../fx/presets.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 24, SPEED = 9, LIFE = 3.5, GAP = 0.15;
+const MAX = 48, SPEED = 9, LIFE = 3.5, GAP = 0.15;
 
-// Enemy projectiles (the dullahan's head, ghost wisps): fly straight at the player's position.
+// Enemy and boss projectiles: aim at player by default, or use dirAngle / spreadAngle for fan & nova patterns.
 export function createShots(scene, model) {
   const mesh = new InstancedModel(model, MAX, scene);
   const list = [];
@@ -14,12 +14,15 @@ export function createShots(scene, model) {
   return {
     clear() { list.length = 0; lastFire = -1; },
     // Returns false when throttled so a crowd of dullahans cannot flood the screen.
-    fire(x, y, z, S, dmg, { speed = SPEED, color = COLORS.purple, scale = 1, src = 'shot' } = {}) {
-      if (list.length >= MAX || S.t - lastFire < GAP) return false;
-      lastFire = S.t;
+    fire(x, y, z, S, dmg, { speed = SPEED, color = COLORS.purple, scale = 1, src = 'shot', angle = null, spread = 0, force = false } = {}) {
+      if (list.length >= MAX || (!force && S.t - lastFire < GAP)) return false;
+      if (!force) lastFire = S.t;
       sfx(src === 'ghost' ? 'shot_wisp' : 'shot_head', { x, z });
       const dx = S.x - x, dz = S.z - z, d = Math.hypot(dx, dz) || 1;
-      list.push({ x, y, z, vx: dx / d * speed, vz: dz / d * speed, vy: (S.y + 1 - y) / (d / speed), life: LIFE, dmg, color, scale, src,
+      const baseAngle = angle !== null ? angle : Math.atan2(dz, dx) + spread;
+      const vx = Math.cos(baseAngle) * speed, vz = Math.sin(baseAngle) * speed;
+      const vy = angle !== null ? 0 : (S.y + 1 - y) / (d / speed);
+      list.push({ x, y, z, vx, vz, vy, life: LIFE, dmg, color, scale, src,
         trail: fx.ribbons.trail(color, 0.22 * scale) });
       return true;
     },

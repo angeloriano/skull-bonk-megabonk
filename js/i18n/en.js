@@ -58,9 +58,9 @@ export default {
     volcano: { name: 'Infernal Crater', desc: 'Obsidian cliffs & burning lava rivers! +30% enemy HP · 1.6× Souls' },
   },
   tier: {
-    1: { name: 'Normal', desc: 'Standard waves · 1.0× Rewards' },
-    2: { name: 'Frenzy', desc: '+38% swarms · +35% enemy HP · 1.5× Rewards' },
-    3: { name: 'Supreme Bonk', desc: '+85% swarms · +75% enemy HP · 2.2× Rewards' },
+    1: { name: 'Normal', desc: '1 Stage · Standard waves · 1.0× Rewards' },
+    2: { name: 'Frenzy', desc: '2 Stages · +38% swarms · +35% enemy HP · 1.5× Rewards' },
+    3: { name: 'Supreme Bonk', desc: '3 Stages + Final Boss · +85% swarms · 2.2× Rewards' },
   },
   pause: { title: 'Paused', abandonTitle: 'Give up this run?', abandonDesc: "You'll still keep the soul shards earned so far." },
   settings: {
@@ -79,7 +79,7 @@ export default {
       'Engine: three.js (MIT License)',
     ],
   },
-  hud: { lv: 'LV {n}', combo: 'COMBO' },
+  hud: { lv: 'LV {n}', combo: 'COMBO', stage: 'STAGE {n}/{max}', endless: 'ENDLESS', curse: 'CURSE ×{n}' },
   levelup: {
     sub: 'Pick one',
     title: 'Level up!', reroll: 'Reroll ({n})', banish: 'Banish ({n})', banishCancel: 'Cancel banish',
@@ -113,13 +113,18 @@ export default {
   codex: { chars: 'Characters', monsters: 'Monsters', weapons: 'Weapons', items: 'Items', unknown: '???' },
   banner: {
     boss: 'Boss incoming!', bossFinal: 'Final boss!', bossDown: 'Boss defeated!', bossFinalDown: 'Final boss defeated!',
+    portalStageOpen: 'NEXT STAGE PORTAL OPENED!', stageEnter: 'STAGE {stage} / {max}',
+    curseActive: 'BOSS CURSE ×{n}! (+Chests)',
+    secret_valley: 'SUSPICIOUS BUSH AWAKENED!', secret_desert: 'DUNE ASSASSIN AMBUSHED YOU!', secret_volcano: 'OBSIDIAN GOLEM AWAKENED!',
+    secretCleared: 'SECRET CLEARED! (+Chest & Gold)',
     kills: '{n} defeated!', revive: 'Revived!', treasureGot: 'Treasure!', treasureGoblin: 'A treasure goblin appeared!', vortex: 'Soul vortex!',
     shrine: '{name}!', ring: 'Surrounded!', swarm: 'MONSTER SWARM!',
     charUnlocked: 'CHARACTER UNLOCKED: {name}!',
   },
   boss: {
     name: 'Goblin King', nameN: 'Goblin King #{n}', final: 'Furious Goblin King',
-    valleyFinal: 'Furious Goblin King', desertFinal: 'Dune Pharaoh Goblin', volcanoFinal: 'Infernal Ash Lord',
+    stage_king: 'Goblin King (Stage {n})', stage_anubis: 'Anubis Guardian (Stage {n})', stage_infernal: 'Magma Herald (Stage {n})',
+    valleyFinal: 'Furious Goblin King', desertFinal: 'Pharaoh Anubis of the Dunes', volcanoFinal: 'Infernal Ash Lord',
   },
   region: {
     plaza: 'Crossroads Plaza', castle: 'Castle Town', forest: 'Enchanted Forest', swamp: 'Cursed Swamp', highlands: 'Rocky Highlands',
