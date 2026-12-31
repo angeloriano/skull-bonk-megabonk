@@ -22,7 +22,7 @@ import { resetShake } from './fx/shake.js';
 import { resetTime, tickTime } from './fx/time.js';
 import { $, hideBossBar, refreshHudText, showBanner, tickBanner, updateCombo, updateHud } from './hud.js';
 import { t } from './i18n/index.js';
-import { initInput, input, isTouch, readMove } from './input.js';
+import { clearTouch, initInput, input, isTouch, readMove } from './input.js';
 import { renderInventory } from './inventory.js';
 import { MAP_BY_ID, TIER_BY_ID } from './maps.js';
 import { altarLevel, applyMeta, bankSouls, getMeta, recordStat, saveMeta, soulsFor } from './meta.js';
@@ -152,6 +152,7 @@ let stackWasPause = false;
 onStackChange(stack => {
   const leftPause = stackWasPause && !stack.includes('pause');
   stackWasPause = stack.includes('pause');
+  if (stack.length > 0) clearTouch();
   if (phase !== 'play') return;
   S.paused = stack.length > 0;
   if (stack.length > 0) countdown.cancel();

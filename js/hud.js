@@ -96,10 +96,13 @@ export function updateHud(S) {
   }
   const goldEl = el('goldCount');
   if (goldEl && changed('gold', S.gold)) goldEl.innerHTML = digits(S.gold);
-  const dashEl = el('dashChip');
-  if (dashEl) {
+  const dashEl = el('dashChip'), dashBtn = el('dashBtn');
+  if (dashEl || dashBtn) {
     const ready = S.dashCd <= 0;
-    if (changed('dashReady', ready)) dashEl.classList.toggle('ready', ready);
+    if (changed('dashReady', ready)) {
+      dashEl?.classList.toggle('ready', ready);
+      dashBtn?.classList.toggle('ready', ready);
+    }
   }
 }
 

@@ -1,13 +1,29 @@
-/* Touch controls: floating stick and jump button. */
-#joy, #knob, #jump::before, #jump::after { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
-#joy { position: fixed; left: 0; top: 0; z-index: 6; width: 132px; height: 132px; margin: -66px 0 0 -66px; display: none; pointer-events: none; background: url(../img/ui/oct.webp) center / 100% 100%, rgba(22, 17, 94, .5); }
-#knob { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; background: url(../img/ui/oct.webp) center / 100% 100%, var(--indigo-hi); }
-#jump {
-  position: absolute; right: calc(16px + var(--safe-r)); bottom: calc(24px + var(--safe-b)); z-index: 3; display: none; width: 84px; height: 84px; margin: 4px; padding: 0; border: 0;
-  background: none; isolation: isolate; color: var(--ink);
+/* Touch controls: floating joystick, ergonomic jump and dash thumb arc. */
+#joy, #knob, #jump::before, #jump::after, #dashBtn::before, #dashBtn::after { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%); }
+#joy { position: fixed; left: 0; top: 0; z-index: 6; width: 136px; height: 136px; margin: -68px 0 0 -68px; display: none; pointer-events: none; background: url(../img/ui/oct.webp) center / 100% 100%, rgba(22, 17, 94, .56); filter: drop-shadow(0 3px 0 rgba(14, 10, 66, .85)); }
+#knob { position: absolute; left: 50%; top: 50%; width: 62px; height: 62px; margin: -31px 0 0 -31px; background: url(../img/ui/oct.webp) center / 100% 100%, var(--indigo-hi); }
+#jump, #dashBtn {
+  position: absolute; z-index: 4; display: none; margin: 4px; padding: 0; border: 0;
+  background: none; isolation: isolate; touch-action: none;
 }
-#jump::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -9px; background: var(--ink); }
+#jump {
+  right: calc(18px + var(--safe-r)); bottom: calc(22px + var(--safe-b));
+  width: 82px; height: 82px; color: var(--ink);
+}
+#jump::before, #dashBtn::before { content: ''; position: absolute; z-index: -1; inset: -3px -3px -8px; background: var(--ink); }
 #jump::after { content: ''; position: absolute; z-index: -1; inset: 0; background: url(../img/ui/oct.webp) center / 100% 100%, var(--gold); }
-#jump:active { transform: translateY(4px); }
-body.touch #jump { display: grid; place-items: center; }
-body.modal-open #jump { visibility: hidden; }
+#dashBtn {
+  right: calc(114px + var(--safe-r)); bottom: calc(26px + var(--safe-b));
+  width: 64px; height: 64px; color: var(--text-3); opacity: 0.45; transition: opacity .15s, filter .15s;
+}
+#dashBtn::after { content: ''; position: absolute; z-index: -1; inset: 0; background: url(../img/ui/oct.webp) center / 100% 100%, var(--indigo); }
+#dashBtn.ready { opacity: 1; color: #5FE0FF; filter: drop-shadow(0 0 8px rgba(95, 224, 255, .45)); }
+#dashBtn.ready::after { background: url(../img/ui/oct.webp) center / 100% 100%, #1d4e78; }
+#jump:active, #dashBtn:active { transform: translateY(4px); }
+body.touch #jump, body.touch #dashBtn { display: grid; place-items: center; }
+body.modal-open #jump, body.modal-open #dashBtn, body.modal-open #joy { visibility: hidden; pointer-events: none; }
+
+@media (max-height: 460px) {
+  #jump { right: calc(14px + var(--safe-r)); bottom: calc(14px + var(--safe-b)); width: 70px; height: 70px; }
+  #dashBtn { right: calc(96px + var(--safe-r)); bottom: calc(18px + var(--safe-b)); width: 56px; height: 56px; }
+}

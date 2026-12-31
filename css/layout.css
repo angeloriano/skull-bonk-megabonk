@@ -1,13 +1,13 @@
 /* Frame: the 3D viewport fills the window and the HUD sits on top of it. */
 * { touch-action: manipulation; }
-html, body { height: 100%; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { height: 100%; height: 100dvh; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .sheet > .body { touch-action: pan-y; }
 body { background: var(--ink); }
 #app { position: fixed; inset: 0; }
 #viewport { position: absolute; inset: 0; overflow: hidden; background: #8fd0ff; isolation: isolate; }
 #c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
 
-body.on-title #hud, body.on-title #jump { visibility: hidden; }
+body.on-title #hud, body.on-title #jump, body.on-title #dashBtn, body.on-title #joy { visibility: hidden; pointer-events: none; }
 
 /* Boot */
 #boot {

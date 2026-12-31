@@ -63,6 +63,13 @@ body.ready #title:not(.hidden) .menu > :nth-child(3) { animation-delay: .14s; }
   .record svg.i2 { width: 20px; height: 20px; }
   .title-foot { display: none; }
 }
+@media (max-width: 420px) {
+  .title-main { gap: 12px; }
+  .title-brand { gap: 10px; }
+  .tagline { padding: 5px 14px; font-size: 13px; line-height: 18px; }
+  #playBtn { min-height: 60px; font-size: 24px; line-height: 28px; }
+  .menu-tiles .btn { min-height: 90px; padding: 8px 4px 6px; font-size: 14px; }
+}
 @media (min-width: 1600px) and (min-height: 900px) {
   .title-main, .title-top, .title-foot { zoom: 1.25; }
   #title { background: linear-gradient(90deg, rgba(14, 10, 66, .96) 0, rgba(14, 10, 66, .86) 500px, rgba(14, 10, 66, 0) 800px), radial-gradient(ellipse at 60% 50%, transparent 40%, rgba(14, 10, 66, .55)); }

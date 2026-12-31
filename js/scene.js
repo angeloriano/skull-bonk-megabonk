@@ -39,10 +39,12 @@ export function createView(canvas, container, antialias) {
     },
   };
   let resizePending = 0;
-  new ResizeObserver(() => {
+  const scheduleResize = () => {
     if (resizePending) return;
     resizePending = requestAnimationFrame(() => { resizePending = 0; view.resize(); });
-  }).observe(container);
+  };
+  new ResizeObserver(scheduleResize).observe(container);
+  window.visualViewport?.addEventListener('resize', scheduleResize);
   view.resize();
   return view;
 }
@@ -83,7 +85,9 @@ function placeCamera(camera, yaw, zoom, dt, groundAt) {
 }
 
 function applyFov(camera, dt) {
-  const fov = BASE_FOV + tickFovKick(dt, FOV_DECAY);
+  // Widen vertical FOV slightly in portrait phones so hordes on the flanks remain visible.
+  const base = camera.aspect < 1 ? Math.min(80, BASE_FOV / Math.max(0.74, Math.pow(camera.aspect, 0.36))) : BASE_FOV;
+  const fov = base + tickFovKick(dt, FOV_DECAY);
   if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
 }
 
