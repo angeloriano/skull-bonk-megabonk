@@ -3,7 +3,7 @@ export default {
     play: 'Jogar', go: 'Bora Bonkar!', altar: 'Altar das Almas', codex: 'Códice', settings: 'Configurações', close: 'Fechar',
     resume: 'Continuar', retry: 'Jogar de novo', menu: 'Menu Principal', endless: 'Continuar (Infinito)', toAltar: 'Ir ao Altar',
     yes: 'Sim', no: 'Não', howToPlay: 'Como Jogar', credits: 'Créditos',
-    resetData: 'Apagar Progresso', pause: 'Pausar', version: 'v2.3 Megabonk + Mat',
+    resetData: 'Apagar Progresso', pause: 'Pausar', version: 'v2.4 Megabonk + Mat',
     quitDesktop: 'Sair para o PC',
     tagline: 'Seu esqueleto ataca sozinho. Sobreviva por 10 minutos, evolua magias e derrote o chefão final!',
     best: 'Recorde {t} · {k} abatidos', bestNone: 'Nenhum recorde ainda', codexCount: '{n} / {total}',
@@ -63,9 +63,9 @@ export default {
     volcano: { name: 'Cratera Infernal', desc: 'Obsidiana e rios de magma que queimam ao pisar! Inimigos +30% PV · Almas 1.6×' },
   },
   tier: {
-    1: { name: 'Normal', desc: '1 Estágio · Hordas padrão · Recompensas 1.0×' },
-    2: { name: 'Frenesi', desc: '2 Estágios · +38% enxames · +35% PV · Almas 1.5×' },
-    3: { name: 'Bonk Supremo', desc: '3 Estágios + Chefão Final · +85% enxames · Almas 2.2×' },
+    1: { name: 'Normal', desc: '1 Estágio (10 min · Portal aos 5:00) · Recompensas 1.0×' },
+    2: { name: 'Frenesi', desc: '2 Estágios (8 min cada) · +38% enxames · Almas 1.5×' },
+    3: { name: 'Bonk Supremo', desc: '3 Estágios (7 min cada) + Chefão Final · Almas 2.2×' },
   },
   pause: { title: 'Pausado', abandonTitle: 'Abandonar partida?', abandonDesc: 'Você ainda manterá os Fragmentos de Alma conquistados até aqui.' },
   settings: {
@@ -132,6 +132,8 @@ export default {
   codex: { chars: 'Personagens', monsters: 'Monstros', weapons: 'Armas & Magias', items: 'Relíquias', unknown: '???' },
   banner: {
     boss: 'Chefe se aproximando!', bossFinal: 'CHEFÃO FINAL!', bossDown: 'Chefe derrotado!', bossFinalDown: 'CHEFÃO FINAL DERROTADO!',
+    bossPortalReady: 'PORTAL DO CHEFE DESBLOQUEADO!', bossPortalLocked: 'PORTAL SELADO! Desperta em {t}',
+    finalSwarm: 'ENXAME FINAL! SOBREVIVA À HORDA!',
     portalStageOpen: 'PORTAL DO PRÓXIMO ESTÁGIO ABERTO!', stageEnter: 'ESTÁGIO {stage} / {max}',
     curseActive: 'MALDIÇÃO DO CHEFE ×{n}! (+Baús)',
     secret_valley: 'ARBUSTO SUSPEITO DESPERTOU!', secret_desert: 'ASSASSINO DAS DUNAS EMBOSCOU VOCÊ!', secret_volcano: 'GOLEM DE OBSIDIANA DESPERTOU!',

@@ -93,7 +93,7 @@ export function createBoss(models, scene) {
     B.stun = 0;
     hazards.length = 0;
     const curseHp = 1 + 0.55 * (S.bossCurse || 0);
-    B.max = B.hp = 900 * Math.max(1, B.n) * hpScaleAt(S.t) * (S.enemyHpMul ?? 1) * (final ? 2.5 : 1.15) * curseHp;
+    B.max = B.hp = 2400 * Math.max(1, B.n) * hpScaleAt(S.t) * (S.enemyHpMul ?? 1) * (final ? 2.6 : 1.5) * curseHp;
     if (spawnAt) {
       const a = Math.random() * 6.283;
       B.x = Math.max(-lim, Math.min(lim, spawnAt[0] + Math.cos(a) * 9));

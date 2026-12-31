@@ -52,9 +52,9 @@ for (const m of MAPS) localize(m, 'map', ['name', 'desc']);
 export const MAP_BY_ID = Object.fromEntries(MAPS.map(m => [m.id, m]));
 
 export const TIERS = [
-  { id: 1, stages: 1, stageSec: 240, icon: 'sword', color: '#8F8AD6', spawnMul: 1.0, hpMul: 1.0, spdMul: 1.0, dmgMul: 1.0, rewardMul: 1.0 },
-  { id: 2, stages: 2, stageSec: 210, icon: 'fist', color: '#FF653F', spawnMul: 1.38, hpMul: 1.35, spdMul: 1.12, dmgMul: 1.18, rewardMul: 1.5 },
-  { id: 3, stages: 3, stageSec: 200, icon: 'skull', color: '#FFC85C', spawnMul: 1.85, hpMul: 1.75, spdMul: 1.25, dmgMul: 1.4, rewardMul: 2.2 },
+  { id: 1, stages: 1, stageSec: 600, icon: 'sword', color: '#8F8AD6', spawnMul: 1.0, hpMul: 1.0, spdMul: 1.0, dmgMul: 1.0, rewardMul: 1.0 },
+  { id: 2, stages: 2, stageSec: 480, icon: 'fist', color: '#FF653F', spawnMul: 1.38, hpMul: 1.35, spdMul: 1.12, dmgMul: 1.18, rewardMul: 1.5 },
+  { id: 3, stages: 3, stageSec: 420, icon: 'skull', color: '#FFC85C', spawnMul: 1.85, hpMul: 1.75, spdMul: 1.25, dmgMul: 1.4, rewardMul: 2.2 },
 ];
 
 for (const tr of TIERS) localize(tr, 'tier', ['name', 'desc']);

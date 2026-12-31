@@ -6,7 +6,7 @@ import { fx } from './fx/index.js';
 import { COLORS, dust } from './fx/presets.js';
 import { F_TRAIL } from './fx/sprites.js';
 import { fxTexture } from './fx/textures.js';
-import { showBanner } from './hud.js';
+import { fmt, showBanner } from './hud.js';
 import { t } from './i18n/index.js';
 import { InstancedModel } from './instancing.js';
 import { sfx } from './audio/sfx.js';
@@ -57,6 +57,7 @@ export function createEvents(scene, initialMap, enemies, urnModel, portalsScene,
   const urns = [];
   let treasureT = TREASURE_EVERY;
   let windT = 0;
+  let lockWarnT = 0;
 
   const cloneProp = (name, scale = 0.85) => {
     const src = portalsScene?.getObjectByName(name);
@@ -194,6 +195,7 @@ export function createEvents(scene, initialMap, enemies, urnModel, portalsScene,
     clear() {
       treasureT = TREASURE_EVERY;
       windT = 0;
+      lockWarnT = 0;
       for (const s of shrines) { s.used = false; s.charge = 0; s.left = 0; s.g.visible = true; }
       spawnUrns();
       placeWorldPortals();
@@ -218,15 +220,23 @@ export function createEvents(scene, initialMap, enemies, urnModel, portalsScene,
         }
       }
 
-      // Megabonk Wind Compass pointing toward Boss Portal until boss awakens
+      // Megabonk Wind Compass + Portal unlock timer so stages last long enough to level up and practice math
+      lockWarnT = Math.max(0, lockWarnT - dt);
       if (!bossPortal.used && !S.stageBossSpawned) {
+        if (!S.portalUnlocked && S.stageT >= (S.portalUnlockAt ?? 300)) {
+          S.portalUnlocked = true;
+          bossPortal.seen = true;
+          showBanner(t('banner.bossPortalReady'), true);
+          sfx('challenge_done');
+          shrineUse(bossPortal.x, bossPortal.y, bossPortal.z, [2.4, 0.35, 0.35]);
+        }
         const dx = bossPortal.x - S.x, dz = bossPortal.z - S.z, d = Math.hypot(dx, dz) || 1;
         if (d < 72 || S.stageT >= 45) bossPortal.seen = true;
         if ((windT -= dt) <= 0) {
           windT = 0.16;
           const ux = dx / d, uz = dz / d;
-          const near = d <= 45;
-          const wc = near ? [2.5, 0.32, 0.32] : [1.4, 1.9, 2.35];
+          const near = S.portalUnlocked && d <= 45;
+          const wc = near ? [2.5, 0.32, 0.32] : [1.3, 1.85, 2.35];
           for (let i = 0; i < 2; i++) {
             const ox = (Math.random() - 0.5) * 11, oz = (Math.random() - 0.5) * 11;
             fx.glow.emit(S.x + ox, S.y + 1.0 + Math.random() * 1.6, S.z + oz,
@@ -234,18 +244,28 @@ export function createEvents(scene, initialMap, enemies, urnModel, portalsScene,
           }
         }
         const inside = d < PORTAL_R && Math.abs(S.y - bossPortal.y) < 3.5;
-        const before = Math.floor(bossPortal.charge * 2);
-        bossPortal.charge = inside ? bossPortal.charge + dt : Math.max(0, bossPortal.charge - dt * 1.5);
-        if (inside && Math.floor(bossPortal.charge * 2) > before) sfx('shrine_charge', { rate: 1 + bossPortal.charge * 0.45 });
-        if (inside && Math.random() < dt * 28) {
-          const a = Math.random() * Math.PI * 2;
-          fx.glow.emit(bossPortal.x + Math.cos(a) * PORTAL_R, bossPortal.y + 0.3, bossPortal.z + Math.sin(a) * PORTAL_R,
-            -Math.cos(a) * 2.5, 2.5, -Math.sin(a) * 2.5, 0.75, 0.45, 0, [2.4, 0.35, 0.35]);
-        }
-        if (bossPortal.charge >= PORTAL_CHARGE) {
-          bossPortal.used = true;
-          shrineUse(bossPortal.x, bossPortal.y, bossPortal.z, [2.4, 0.35, 0.35]);
-          hooks.activateBossPortal?.(bossPortal);
+        if (!S.portalUnlocked) {
+          bossPortal.charge = 0;
+          if (inside && lockWarnT <= 0) {
+            lockWarnT = 4;
+            const rem = Math.max(1, Math.ceil((S.portalUnlockAt ?? 300) - S.stageT));
+            showBanner(t('banner.bossPortalLocked', { t: fmt(rem) }));
+            sfx('ui_deny');
+          }
+        } else {
+          const before = Math.floor(bossPortal.charge * 2);
+          bossPortal.charge = inside ? bossPortal.charge + dt : Math.max(0, bossPortal.charge - dt * 1.5);
+          if (inside && Math.floor(bossPortal.charge * 2) > before) sfx('shrine_charge', { rate: 1 + bossPortal.charge * 0.45 });
+          if (inside && Math.random() < dt * 28) {
+            const a = Math.random() * Math.PI * 2;
+            fx.glow.emit(bossPortal.x + Math.cos(a) * PORTAL_R, bossPortal.y + 0.3, bossPortal.z + Math.sin(a) * PORTAL_R,
+              -Math.cos(a) * 2.5, 2.5, -Math.sin(a) * 2.5, 0.75, 0.45, 0, [2.4, 0.35, 0.35]);
+          }
+          if (bossPortal.charge >= PORTAL_CHARGE) {
+            bossPortal.used = true;
+            shrineUse(bossPortal.x, bossPortal.y, bossPortal.z, [2.4, 0.35, 0.35]);
+            hooks.activateBossPortal?.(bossPortal);
+          }
         }
       }
 

@@ -67,14 +67,15 @@ export function updateHud(S) {
   if (changed('hpText', hp + ' / ' + S.maxHp)) el('hpnum').innerHTML = digits(shown.hpText);
   if (changed('shield', S.shield > 0)) el('hptext').classList.toggle('shield', shown.shield);
   const sec = Math.floor(S.t);
-  const stageSec = Math.floor(S.stageT || 0), stageLim = S.stageLimit || 240;
+  const stageSec = Math.floor(S.stageT || 0), stageLim = S.stageLimit || 600, unlockAt = S.portalUnlockAt || Math.round(stageLim * 0.5);
   if (changed('sec', sec)) {
     el('timer').innerHTML = digits(fmt(sec));
   }
-  const goalKey = `${S.stage}:${stageSec}:${S.stageBossSpawned ? 1 : 0}:${S.endless ? 1 : 0}`;
+  const goalKey = `${S.stage}:${stageSec}:${S.portalUnlocked ? 1 : 0}:${S.finalSwarm ? 1 : 0}:${S.stageBossSpawned ? 1 : 0}:${S.endless ? 1 : 0}`;
   if (changed('goal', goalKey)) {
-    el('timer').classList.toggle('final', !S.stageBossSpawned && !S.endless && stageSec >= stageLim - 25 && stageSec < stageLim);
-    fill('goalFill', stageSec / stageLim);
+    el('timer').classList.toggle('final', Boolean(!S.endless && (S.finalSwarm || (!S.stageBossSpawned && stageSec >= stageLim - 25))));
+    const frac = !S.portalUnlocked ? stageSec / Math.max(1, unlockAt) : (stageSec - unlockAt) / Math.max(1, stageLim - unlockAt);
+    fill('goalFill', frac);
     el('goal').classList.toggle('done', Boolean(S.stageBossSpawned || S.endless));
   }
   const stageKey = `${S.stage}/${S.maxStages}/${S.endless ? 1 : 0}`;

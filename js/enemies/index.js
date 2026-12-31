@@ -67,7 +67,7 @@ export function createEnemies(vats, scene, map) {
     const lim = map.meta.playableBounds - 2;
     E.x[k] = Math.max(-lim, Math.min(lim, px)); E.z[k] = Math.max(-lim, Math.min(lim, pz));
     const type = tp ?? pickType(S.t, S.region), T = TYPES[type];
-    const eliteChance = S.t > 360 || S.endless ? ELITE_CHANCE * 2.2 : ELITE_CHANCE;
+    const eliteChance = S.finalSwarm ? 0.15 : S.t > 360 || S.endless ? ELITE_CHANCE * 2.2 : ELITE_CHANCE;
     const isElite = elite ?? Math.random() < eliteChance;
     const hpMul = S.enemyHpMul ?? 1, spdMul = S.enemySpdMul ?? 1;
     E.type[k] = type; E.elite[k] = isElite ? 1 : 0;
@@ -84,7 +84,7 @@ export function createEnemies(vats, scene, map) {
 
   E.spawnTick = (dt, S) => {
     puffBudget = 4;
-    const mul = (S.spawnMul ?? 1) * (S.greedMul ?? 1) * (S.endless ? 2 : 1);
+    const mul = (S.spawnMul ?? 1) * (S.greedMul ?? 1) * (S.finalSwarm ? 2.2 : 1) * (S.endless ? 2 : 1);
     S.spawnAcc += spawnRate(S.t) * mul * dt;
     while (S.spawnAcc >= 1) {
       S.spawnAcc--;

@@ -185,8 +185,16 @@ export function createFlow(w, onRunEnd) {
         showBossBar(bossName());
         showBanner(t('banner.boss'), true);
       }
-    } else if (!S.stageBossSpawned && S.stageT >= S.stageLimit && boss.state === 'gone') {
-      spawnStageBoss(null);
+    } else {
+      if (!S.finalSwarm && S.stageT >= S.stageLimit) {
+        S.finalSwarm = true;
+        showBanner(t('banner.finalSwarm'), true);
+        sfx('warn');
+        fx.post?.flash([1, 0.25, 0.2], 0.45);
+      }
+      if (!S.stageBossSpawned && S.stageT >= S.stageLimit && boss.state === 'gone') {
+        spawnStageBoss(null);
+      }
     }
     boss.update(dt, S, groundAt, bossHurt, w.shots);
     if (boss.on && boss.hp <= 0) killBoss();
@@ -227,6 +235,9 @@ export function createFlow(w, onRunEnd) {
     if (S.dead || S.stage >= S.maxStages) return;
     S.stage++;
     S.stageT = 0;
+    S.portalUnlockAt = Math.round((S.stageLimit || 480) * 0.5);
+    S.portalUnlocked = false;
+    S.finalSwarm = false;
     S.stageBossSpawned = false;
     S.stagePortalOpen = false;
     S.portalBonus = false;
@@ -299,7 +310,7 @@ export function createFlow(w, onRunEnd) {
     if (S.xp < S.next || S.dead) return;
     S.xp -= S.next; S.lvl++;
     CHAR_BY_ID[S.charId]?.perLevel?.(S, U);
-    S.next = Math.floor(6 + S.lvl * 4.5 + Math.max(0, S.lvl - 25) ** 2 * 1.2);
+    S.next = Math.floor(8 + S.lvl * 6.5 + Math.max(0, S.lvl - 20) ** 2 * 1.4);
     S.levelPending = LEVEL_DELAY;
     logMark('level', S.t);
     slowmo(0.3, LEVEL_DELAY);

@@ -3,7 +3,7 @@ export default {
     play: 'Play', go: "Let's Bonk!", altar: 'Soul Altar', codex: 'Codex', settings: 'Settings', close: 'Close',
     resume: 'Resume', retry: 'Play again', menu: 'Main menu', endless: 'Keep going (Endless)', toAltar: 'Go to Altar',
     yes: 'Yes', no: 'No', howToPlay: 'How to play', credits: 'Credits',
-    resetData: 'Reset progress', pause: 'Pause', version: 'v2.3 Megabonk + Math',
+    resetData: 'Reset progress', pause: 'Pause', version: 'v2.4 Megabonk + Math',
     quitDesktop: 'Quit to Desktop',
     tagline: 'Your skeleton fights on its own. Survive 10 minutes and beat the final boss to win!',
     best: 'Best {t} · {k} defeated', bestNone: 'No record yet', codexCount: '{n} / {total}',
@@ -58,9 +58,9 @@ export default {
     volcano: { name: 'Infernal Crater', desc: 'Obsidian cliffs & burning lava rivers! +30% enemy HP · 1.6× Souls' },
   },
   tier: {
-    1: { name: 'Normal', desc: '1 Stage · Standard waves · 1.0× Rewards' },
-    2: { name: 'Frenzy', desc: '2 Stages · +38% swarms · +35% enemy HP · 1.5× Rewards' },
-    3: { name: 'Supreme Bonk', desc: '3 Stages + Final Boss · +85% swarms · 2.2× Rewards' },
+    1: { name: 'Normal', desc: '1 Stage (10 min · Portal at 5:00) · 1.0× Rewards' },
+    2: { name: 'Frenzy', desc: '2 Stages (8 min each) · +38% swarms · 1.5× Rewards' },
+    3: { name: 'Supreme Bonk', desc: '3 Stages (7 min each) + Final Boss · 2.2× Rewards' },
   },
   pause: { title: 'Paused', abandonTitle: 'Give up this run?', abandonDesc: "You'll still keep the soul shards earned so far." },
   settings: {
@@ -114,6 +114,8 @@ export default {
   codex: { chars: 'Characters', monsters: 'Monsters', weapons: 'Weapons', items: 'Items', unknown: '???' },
   banner: {
     boss: 'Boss incoming!', bossFinal: 'Final boss!', bossDown: 'Boss defeated!', bossFinalDown: 'Final boss defeated!',
+    bossPortalReady: 'BOSS PORTAL UNLOCKED!', bossPortalLocked: 'PORTAL SEALED! Opens in {t}',
+    finalSwarm: 'FINAL SWARM! SURVIVE THE HORDE!',
     portalStageOpen: 'NEXT STAGE PORTAL OPENED!', stageEnter: 'STAGE {stage} / {max}',
     curseActive: 'BOSS CURSE ×{n}! (+Chests)',
     secret_valley: 'SUSPICIOUS BUSH AWAKENED!', secret_desert: 'DUNE ASSASSIN AMBUSHED YOU!', secret_volcano: 'OBSIDIAN GOLEM AWAKENED!',

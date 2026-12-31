@@ -205,7 +205,10 @@ function reset() {
   S.mathGrade = meta.mathGrade || 'off';
   S.stage = 1;
   S.maxStages = tierDef.stages ?? 1;
-  S.stageLimit = tierDef.stageSec ?? 240;
+  S.stageLimit = tierDef.stageSec ?? 600;
+  S.portalUnlockAt = Math.round(S.stageLimit * 0.5);
+  S.portalUnlocked = false;
+  S.finalSwarm = false;
   S.stageT = 0;
   S.stageBossSpawned = false;
   S.stagePortalOpen = false;
