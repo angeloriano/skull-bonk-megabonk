@@ -1,4 +1,5 @@
 import { t } from './i18n/index.js';
+import { isTouch } from './input.js';
 
 export const $ = id => document.getElementById(id);
 
@@ -134,8 +135,8 @@ export function showBanner(text, big = false) {
   b.classList.toggle('big', big);
   b.style.display = 'block';
   b.style.opacity = 1;
-  b.animate([{ scale: 1.3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 260, easing: EASE_OUT });
-  bannerT = big ? 2.4 : 2;
+  b.animate([{ scale: isTouch ? 1.1 : 1.3, opacity: 0 }, { scale: 1, opacity: 1 }], { duration: 220, easing: EASE_OUT });
+  bannerT = isTouch ? (big ? 1.55 : 1.25) : (big ? 2.4 : 2);
   bannerBig = big;
 }
 export function tickBanner(dt) {

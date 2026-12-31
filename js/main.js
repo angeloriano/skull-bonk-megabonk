@@ -20,7 +20,7 @@ import { initFireworkBurst } from './fx/celebrate.js';
 import { resetFrameBudgets } from './fx/presets.js';
 import { resetShake } from './fx/shake.js';
 import { resetTime, tickTime } from './fx/time.js';
-import { $, hideBossBar, refreshHudText, showBanner, tickBanner, updateCombo, updateHud } from './hud.js';
+import { $, bigBannerShowing, hideBossBar, refreshHudText, showBanner, tickBanner, updateCombo, updateHud } from './hud.js';
 import { t } from './i18n/index.js';
 import { clearTouch, initInput, input, isTouch, readMove } from './input.js';
 import { renderInventory } from './inventory.js';
@@ -257,7 +257,7 @@ function trackRegion() {
   const id = region?.id ?? null;
   if (id === S.region) return;
   S.region = id;
-  if (region) { showBanner(t(`region.${region.id}`)); sfx('region'); }
+  if (region && (!isTouch || !bigBannerShowing())) { showBanner(t(`region.${region.id}`)); sfx('region'); }
 }
 
 function update(dt) {

@@ -32,7 +32,7 @@
 .goldhud b { color: var(--gold); }
 .dashbadge { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 6px; background: rgba(22, 17, 94, 0.78); border: 2px solid var(--indigo-hi); font: 12px/14px var(--ff-sm); font-weight: 800; color: var(--text-3); opacity: 0.5; transition: opacity .15s, border-color .15s; }
 .dashbadge.ready { opacity: 1; border-color: #5FE0FF; color: #5FE0FF; box-shadow: 0 0 10px rgba(95, 224, 255, 0.35); }
-body.touch #dashChip { display: none; }
+body.touch #dashChip, body.touch #inv { display: none !important; }
 
 #pauseBtn { pointer-events: auto; right: calc(14px + var(--safe-r)); top: calc(var(--row) - 4px); margin-bottom: 0; }
 
@@ -75,27 +75,29 @@ body.touch #dashChip { display: none; }
 @media (max-width: 640px) {
   #hud { --row: calc(16px + var(--safe-t)); }
   .hud-tl { left: calc(10px + var(--safe-l)); gap: 8px; }
-  .lvbadge { min-width: 56px; padding: 0 6px; font-size: 16px; }
-  .hpbar .meter { width: min(176px, calc(100vw - 154px)); height: 26px; }
-  #pauseBtn { right: calc(10px + var(--safe-r)); width: 46px; height: 46px; }
-  .hud-tc { top: calc(var(--row) + 50px); grid-template-areas: "stage stage" "timer counters" "goal goal"; column-gap: 10px; row-gap: 2px; align-items: center; }
+  .lvbadge { min-width: 50px; height: 32px; padding: 0 6px; font-size: 14px; }
+  .hpbar .meter { width: min(160px, calc(100vw - 144px)); height: 24px; }
+  #hptext { font-size: 13px; }
+  #pauseBtn { right: calc(10px + var(--safe-r)); width: 42px; height: 42px; }
+  .hud-tc { top: calc(var(--row) + 44px); grid-template-areas: "stage stage" "timer counters" "goal goal"; column-gap: 10px; row-gap: 2px; align-items: center; }
   .stage-row { grid-area: stage; }
   .stagebadge { font-size: 10px; line-height: 12px; padding: 1px 8px; }
-  .cursebadge { font-size: 10px; line-height: 12px; padding: 1px 6px; }
-  #timer { grid-area: timer; font-size: 26px; line-height: 26px; }
+  .cursebadge, .mathbadge { font-size: 10px; line-height: 12px; padding: 1px 6px; }
+  #timer { grid-area: timer; font-size: 24px; line-height: 24px; }
   #goal { grid-area: goal; }
   .hud-counters { grid-area: counters; gap: 10px; }
-  .kills, .goldhud { font-size: 14px; line-height: 18px; }
-  #boss { top: calc(var(--row) + 124px); width: calc(100% - 28px); }
-  #minimap { right: calc(12px + var(--safe-r)); top: calc(var(--row) + 118px); }
-  #combo { left: calc(12px + var(--safe-l)); top: calc(var(--row) + 118px); }
-  body.boss-on #minimap { top: calc(var(--row) + 186px); }
-  body.boss-on #combo { top: calc(var(--row) + 178px); }
-  #mm { width: 84px; height: 84px; }
+  .kills, .goldhud { font-size: 13px; line-height: 16px; }
+  #boss { top: calc(var(--row) + 116px); width: calc(100% - 28px); }
+  #minimap { right: calc(10px + var(--safe-r)); top: calc(var(--row) + 110px); padding: 4px; }
+  #combo { left: calc(10px + var(--safe-l)); top: calc(var(--row) + 108px); font-size: 14px; line-height: 24px; }
+  #combo .n { font-size: 18px; }
+  #combo.tier2 .n { font-size: 21px; }
+  #combo.tier3 .n { font-size: 24px; }
+  body.boss-on #minimap { top: calc(var(--row) + 176px); }
+  body.boss-on #combo { top: calc(var(--row) + 170px); }
+  #mm { width: 72px; height: 72px; }
   #mmName { display: none; }
   #inv { left: calc(10px + var(--safe-l)); flex-direction: column-reverse; gap: 4px; max-width: calc(100% - 124px); }
-  body.touch #inv { top: calc(var(--row) + 158px); bottom: auto; flex-direction: column; max-width: calc(100% - 118px); }
-  body.touch.boss-on #inv { top: calc(var(--row) + 220px); }
   #inv .group { gap: 3px; }
   #inv .slot { --edge: 2px; --lift: 3px; --cut: 7px; width: 32px; height: 32px; margin: 2px 2px 5px; }
   #inv .group + .group .slot { width: 27px; height: 27px; }
@@ -120,12 +122,14 @@ body.touch #dashChip { display: none; }
   #boss { top: calc(var(--row) + 64px); width: min(46%, 420px); }
   #bossname { font-size: 16px; line-height: 18px; margin-bottom: 6px; }
   #bossbar { height: 14px; }
-  #minimap { top: calc(var(--row) + 56px); }
-  #combo { top: calc(var(--row) + 46px); }
-  #mm { width: 78px; height: 78px; }
+  #minimap { top: calc(var(--row) + 54px); padding: 4px; }
+  #combo { top: calc(var(--row) + 46px); font-size: 14px; line-height: 24px; }
+  #combo .n { font-size: 18px; }
+  #combo.tier2 .n { font-size: 21px; }
+  #combo.tier3 .n { font-size: 24px; }
+  #mm { width: 68px; height: 68px; }
   #mmName { display: none; }
   #inv { gap: 4px; max-width: calc(50% - 40px); }
-  body.touch #inv { left: 50%; transform: translateX(-50%); bottom: calc(8px + var(--safe-b)); flex-direction: row; align-items: flex-end; justify-content: center; max-width: calc(100% - 340px); }
   #inv .group { gap: 5px; }
   #inv .slot { width: 34px; height: 34px; }
   #inv .group + .group .slot { width: 28px; height: 28px; }
