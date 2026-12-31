@@ -26,7 +26,7 @@ export const shockwave = {
         if (boss.on && Math.hypot(boss.x - S.x, boss.z - S.z) < r) hitBoss(boss, dmg, 'shockwave', COLORS.white);
         waveFx(S.x, map.groundAt(S.x, S.z), S.z, r, w.evo);
         sfx('shockwave', { rate: w.evo ? 0.82 : 1 });
-        if (w.evo) addShake(0.3);
+        if (w.evo) addShake(0.14);
       },
       sync() {},
     };

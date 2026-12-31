@@ -4,7 +4,7 @@ import { InstancedModel } from '../instancing.js';
 import { eachInRadius, lv } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 10, COOLDOWN = 2.6, LIFE = 3.5;
+const MAX = 6, COOLDOWN = 2.6, LIFE = 3.5;
 const DMG = [10, 13, 17, 22, 28], RADIUS = [2.4, 2.8, 3.2, 3.6, 4.2], COUNT = [1, 1, 2, 2, 3];
 const WIND = [0.65, 1.35, 1.8];
 
@@ -22,7 +22,7 @@ export const tornado = {
       update(dt, w) {
         if ((timer -= dt) <= 0) {
           timer = COOLDOWN / U.rate;
-          const n = lv(COUNT, w.lv) + U.amount;
+          const n = Math.min(4, lv(COUNT, w.lv) + U.amount);
           const r = lv(RADIUS, w.lv) * U.area * (w.evo ? 1.3 : 1);
           sfx('boomerang', { rate: 0.68 });
           for (let i = 0; i < n && list.length < MAX; i++) {
@@ -42,10 +42,10 @@ export const tornado = {
           tn.x += Math.sin(tn.a) * spd * dt;
           tn.z += Math.cos(tn.a) * spd * dt;
           tn.y = map.groundAt(tn.x, tn.z);
-          if (Math.random() < dt * 18) {
-            const ang = Math.random() * Math.PI * 2, rr = tn.r * 0.6;
-            fx.glow.emit(tn.x + Math.cos(ang) * rr, tn.y + 0.4 + Math.random() * 1.8, tn.z + Math.sin(ang) * rr,
-              -Math.sin(ang) * 3, 2.2, Math.cos(ang) * 3, 0.5, 0.3, 0, WIND);
+          if (Math.random() < dt * 6) {
+            const ang = Math.random() * Math.PI * 2, rr = Math.min(tn.r, 4) * 0.6;
+            fx.glow.emit(tn.x + Math.cos(ang) * rr, tn.y + 0.4 + Math.random() * 1.5, tn.z + Math.sin(ang) * rr,
+              -Math.sin(ang) * 2.5, 1.8, Math.cos(ang) * 2.5, 0.42, 0.22, 0, WIND);
           }
           // Gently pull monsters into the vortex
           eachInRadius(enemies, tn.x, tn.z, tn.r * 1.35, k => {
@@ -64,7 +64,7 @@ export const tornado = {
       sync(dt, time) {
         list.forEach((tn, i) => {
           const fade = Math.min(1, tn.t / 0.25) * Math.min(1, (LIFE - tn.t) / 0.35);
-          const sc = (tn.r / 2.2) * fade;
+          const sc = Math.min(1.2, tn.r / 3.0) * fade;
           mesh.set(i, tn.x, tn.y, tn.z, time * 16 + i, sc, sc * 1.2);
         });
         mesh.commit(list.length);

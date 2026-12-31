@@ -2,10 +2,10 @@ import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { COLORS, frostBurst } from '../fx/presets.js';
 import { InstancedModel } from '../instancing.js';
-import { eachInRadius, lv, nearestTarget } from './targeting.js';
+import { eachInRadius, lv, nearestTarget, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 48, SPEED = 22, COOLDOWN = 1.4, LIFE = 1.0;
+const MAX = 24, SPEED = 22, COOLDOWN = 1.4, LIFE = 1.0;
 const DMG = [12, 16, 20, 25, 32], COUNT = [3, 4, 5, 6, 8], PIERCE = [1, 1, 2, 2, 3];
 const ICE = [0.45, 1.4, 2.0];
 
@@ -27,20 +27,20 @@ export const frostnova = {
           const t = nearestTarget(enemies, boss, S, 20);
           const base = t ? Math.atan2(t[0] - S.x, t[1] - S.z) : S.face;
           if (t) aimed = base;
-          const n = lv(COUNT, w.lv) + U.amount;
+          const n = Math.min(8, lv(COUNT, w.lv) + U.amount);
           const P = lv(PIERCE, w.lv) + U.pierce;
           sfx('freeze', { rate: 1.35 });
           for (let i = 0; i < n && list.length < MAX; i++) {
             const a = base + (i - (n - 1) / 2) * 0.16;
             list.push({
               x: S.x, z: S.z, y: S.y + 1.2, a, vx: Math.sin(a) * SPEED, vz: Math.cos(a) * SPEED,
-              t: 0, pierce: P, hit: new Set(), trail: fx.ribbons.trail(ICE, 0.18),
+              t: 0, pierce: P, hit: new Set(), trail: fx.ribbons.trail(ICE, 0.12),
             });
           }
           if (w.evo && ++novaT % 2 === 0) {
             const r = 6.5 * U.area;
             frostBurst(S.x, map.groundAt(S.x, S.z), S.z);
-            fx.rings.ring(S.x, map.groundAt(S.x, S.z), S.z, r, ICE, 0.45);
+            fx.rings.ring(S.x, map.groundAt(S.x, S.z), S.z, Math.min(6.5, r), ICE, 0.36);
             eachInRadius(enemies, S.x, S.z, r, k => {
               enemies.freeze[k] = 1.6;
               hitEnemy(enemies, k, lv(DMG, w.lv) * 1.4, { src: 'frostnova', fx: ICE, knock: 1.2 });
@@ -72,7 +72,8 @@ export const frostnova = {
         return aimed;
       },
       sync(dt, time) {
-        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, b.a, 1.15 * U.area));
+        const vs = visScale(U.area, 1.22) * 0.88;
+        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, b.a, vs));
         mesh.commit(list.length);
       },
     };

@@ -2,10 +2,10 @@ import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { COLORS, explosion } from '../fx/presets.js';
 import { InstancedModel } from '../instancing.js';
-import { eachInRadius, lv, nearestEnemy } from './targeting.js';
+import { eachInRadius, lv, nearestEnemy, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 48, SPEED = 21, COOLDOWN = 1.25, LIFE = 1.8;
+const MAX = 24, SPEED = 21, COOLDOWN = 1.25, LIFE = 1.8;
 const DMG = [14, 18, 23, 29, 36], COUNT = [2, 3, 4, 5, 6];
 const VOID = [0.95, 0.4, 1.8];
 
@@ -23,13 +23,13 @@ export const voidbolts = {
       update(dt, w) {
         if ((timer -= dt) <= 0) {
           timer = COOLDOWN / U.rate;
-          const n = lv(COUNT, w.lv) + U.amount + (w.evo ? 3 : 0);
+          const n = Math.min(8, lv(COUNT, w.lv) + U.amount + (w.evo ? 3 : 0));
           sfx('shot_wisp', { rate: w.evo ? 1.3 : 1.0 });
           for (let i = 0; i < n && list.length < MAX; i++) {
             const a = S.face + (i / n) * Math.PI * 2;
             list.push({
               x: S.x, z: S.z, y: S.y + 1.4, vx: Math.sin(a) * SPEED, vz: Math.cos(a) * SPEED,
-              t: 0, evo: w.evo, trail: fx.ribbons.trail(VOID, 0.2),
+              t: 0, evo: w.evo, trail: fx.ribbons.trail(VOID, 0.13),
             });
           }
         }
@@ -71,7 +71,8 @@ export const voidbolts = {
         }
       },
       sync(dt, time) {
-        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, Math.atan2(b.vx, b.vz), (b.evo ? 1.3 : 1.0) * U.area));
+        const vs = visScale(U.area, 1.22);
+        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, Math.atan2(b.vx, b.vz), (b.evo ? 1.0 : 0.8) * vs));
         mesh.commit(list.length);
       },
     };

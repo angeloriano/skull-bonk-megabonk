@@ -3,7 +3,7 @@ export default {
     play: 'Jogar', go: 'Bora Bonkar!', altar: 'Altar das Almas', codex: 'Códice', settings: 'Configurações', close: 'Fechar',
     resume: 'Continuar', retry: 'Jogar de novo', menu: 'Menu Principal', endless: 'Continuar (Infinito)', toAltar: 'Ir ao Altar',
     yes: 'Sim', no: 'Não', howToPlay: 'Como Jogar', credits: 'Créditos',
-    resetData: 'Apagar Progresso', pause: 'Pausar', version: 'v2.4.1 Megabonk + Mat',
+    resetData: 'Apagar Progresso', pause: 'Pausar', version: 'v2.4.2 Megabonk + Mat',
     quitDesktop: 'Sair para o PC',
     tagline: 'Seu esqueleto ataca sozinho. Sobreviva por 10 minutos, evolua magias e derrote o chefão final!',
     best: 'Recorde {t} · {k} abatidos', bestNone: 'Nenhum recorde ainda', codexCount: '{n} / {total}',

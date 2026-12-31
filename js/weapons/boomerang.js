@@ -2,10 +2,10 @@ import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { boomerangCatch, boomerangGlint, boomerangWind } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
-import { eachInRadius, lv, nearestTarget } from './targeting.js';
+import { eachInRadius, lv, nearestTarget, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 16, RANGE = 10, OUT_TIME = 0.55, COOLDOWN = 1.7;
+const MAX = 10, RANGE = 10, OUT_TIME = 0.55, COOLDOWN = 1.7;
 const COUNT = [1, 1, 2, 2, 3], DMG = [12, 15, 18, 22, 26], SIZE = [1, 1.1, 1.2, 1.35, 1.5];
 const WIND = [0.45, 1.2, 1.4];
 
@@ -20,7 +20,7 @@ export const boomerang = {
 
     const throwOne = (a, size) => {
       if (list.length >= MAX) return;
-      list.push({ x: S.x, z: S.z, y: S.y + 1.2, a, t: 0, size, hit: new Map(), trail: fx.ribbons.trail(WIND, 0.3 * size) });
+      list.push({ x: S.x, z: S.z, y: S.y + 1.2, a, t: 0, size, hit: new Map(), trail: fx.ribbons.trail(WIND, 0.18 * visScale(size, 1.25)) });
     };
 
     return {
@@ -33,7 +33,7 @@ export const boomerang = {
           const target = nearestTarget(enemies, boss, S, 16);
           if (target) aimed = Math.atan2(target[0] - S.x, target[1] - S.z);
           const base = aimed ?? S.face;
-          const n = lv(COUNT, w.lv) + U.amount, size = lv(SIZE, w.lv) * U.area;
+          const n = Math.min(5, lv(COUNT, w.lv) + U.amount), size = lv(SIZE, w.lv) * U.area;
           for (let i = 0; i < n; i++) throwOne(base + (i - (n - 1) / 2) * 0.5, size);
           sfx('boomerang', { rate: w.evo ? 0.82 : 1 });
         }
@@ -70,8 +70,9 @@ export const boomerang = {
       },
       sync(dt, time, w) {
         list.forEach((b, i) => {
-          mesh.set(i, b.x, b.y, b.z, time * 22 + i, b.size * 1.3);
-          boomerangWind(b.x, b.y, b.z, time, i, b.size, w.evo);
+          const vs = visScale(b.size, 1.25);
+          mesh.set(i, b.x, b.y, b.z, time * 22 + i, vs * 1.05);
+          boomerangWind(b.x, b.y, b.z, time, i, vs, w.evo);
         });
         mesh.commit(list.length);
       },

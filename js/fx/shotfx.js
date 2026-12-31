@@ -27,25 +27,27 @@ export function boneChips(x, y, z, vx, vz) {
 
 // Orbs: skulls wrapped in soul flame, bursting into small ghost light on contact.
 export function orbHalo(x, y, z, time, i, size, evo) {
+  const vs = Math.min(1.3, 0.7 + size * 0.28);
   const color = evo ? SOUL_EVO : COLORS.green;
-  fx.mesh.draw('swirl', x, y - 0.55 * size, z, color, 0.8 * size, 1.25 * size, time * 7 + i * 2, 0.95);
+  fx.mesh.draw('swirl', x, y - 0.42 * vs, z, color, 0.58 * vs, 0.9 * vs, time * 7 + i * 2, 0.65);
 }
 
 export function shieldHalo(x, y, z, time) {
-  fx.mesh.draw('dome', x, y, z, [0.45, 0.9, 1.6], 1.35, 2.3, time * 0.8, 0.3);
+  fx.mesh.draw('dome', x, y, z, [0.45, 0.9, 1.6], 1.2, 2.0, time * 0.8, 0.2);
 }
 
 export function orbSpark(x, y, z, color) {
-  if (!takeBudget('orb', 6)) return;
-  sphereBurst(fx.glow, x, y, z, n(3), 5, 0.2, 0.3, color, { drag: 4 });
-  if (takeBudget('orbFlare', 2)) fx.flip.play('puff', x, y, z, color, 0.9, { life: 0.3, rise: 1.5 });
+  if (!takeBudget('orb', 5)) return;
+  sphereBurst(fx.glow, x, y, z, n(2), 4.5, 0.18, 0.24, color, { drag: 4 });
+  if (takeBudget('orbFlare', 2)) fx.flip.play('puff', x, y, z, color, 0.7, { life: 0.24, rise: 1.3, alpha: 0.65 });
 }
 
 // Boomerang: a spinning wind vortex that rides with the blade; evolved, a wide suction funnel.
 export function boomerangWind(x, y, z, time, i, size, evo) {
-  fx.mesh.draw('swirl', x, y - 0.25, z, evo ? WIND_EVO : WIND, 1.25 * size, 0.55 * size, -time * 16 - i, 0.85);
+  const vs = Math.min(1.35, 0.75 + size * 0.3);
+  fx.mesh.draw('swirl', x, y - 0.2, z, evo ? WIND_EVO : WIND, 0.95 * vs, 0.42 * vs, -time * 16 - i, 0.62);
   if (!evo) return;
-  fx.mesh.draw('swirl', x, y - 0.9, z, WIND, 3.1, 1.4, -time * 6 - i, 0.28);
+  fx.mesh.draw('swirl', x, y - 0.7, z, WIND, 2.1, 0.95, -time * 6 - i, 0.18);
 }
 
 export function boomerangGlint(x, y, z, color) {
@@ -71,20 +73,21 @@ function iceSpikes(x, y, z) {
 }
 
 export function lightningStrike(x, y, z, color, evo) {
-  if (!takeBudget('strike', 5)) return;
+  if (!takeBudget('strike', 3)) return;
   const gy = fx.groundAt(x, z);
-  fx.decals.add('scorch', x, gy, z, 0.9, [0.1, 0.08, 0.14], 2.5, 0.55);
-  fx.flip.play('zap', x, y, z, color, 1.7, { life: 0.3 });
-  fx.flip.play('zap', x, gy + 0.15, z, color, 1.9, { life: 0.4, flat: true, alpha: 0.75 });
-  for (let i = 0; i < n(4); i++) fx.glow.emit(x + rnd(0.3), gy + 0.2, z + rnd(0.3), rnd(2), 4 + Math.random() * 3, rnd(2), 0.3, 0.25, 0, color, { grav: 10 });
-  if (evo && takeBudget('ice', 3)) iceSpikes(x, gy, z);
+  fx.decals.add('scorch', x, gy, z, 0.75, [0.1, 0.08, 0.14], 2.0, 0.45);
+  fx.flip.play('zap', x, y, z, color, 1.25, { life: 0.24, alpha: 0.75 });
+  fx.flip.play('zap', x, gy + 0.15, z, color, 1.35, { life: 0.3, flat: true, alpha: 0.55 });
+  for (let i = 0; i < n(3); i++) fx.glow.emit(x + rnd(0.3), gy + 0.2, z + rnd(0.3), rnd(1.8), 3.5 + Math.random() * 2.5, rnd(1.8), 0.26, 0.22, 0, color, { grav: 10 });
+  if (evo && takeBudget('ice', 2)) iceSpikes(x, gy, z);
 }
 
 // Lance: a spirit spear with a spiral wake.
 export function lanceBlade(x, y, z, angle, time, size) {
-  fx.mesh.draw('spear', x, y, z, [0.4, 0.95, 1.6], 1.35 * size, 1.35 * size, angle, 0.95);
-  fx.mesh.draw('swirl', x, y, z, [0.55, 0.8, 1.6], 0.55 * size, 1.9, angle, 0.6, -Math.PI / 2);
-  if (Math.random() < 0.3) fx.glow.emit(x + rnd(0.3), y + rnd(0.3), z + rnd(0.3), 0, 0.5, 0, 0.35, 0.28, 0, CORE);
+  const vs = Math.min(1.3, 0.7 + size * 0.28);
+  fx.mesh.draw('spear', x, y, z, [0.4, 0.95, 1.6], 1.05 * vs, 1.05 * vs, angle, 0.85);
+  fx.mesh.draw('swirl', x, y, z, [0.55, 0.8, 1.6], 0.45 * vs, 1.45, angle, 0.42, -Math.PI / 2);
+  if (Math.random() < 0.2) fx.glow.emit(x + rnd(0.25), y + rnd(0.25), z + rnd(0.25), 0, 0.45, 0, 0.28, 0.22, 0, CORE);
 }
 
 export function lanceLaunch(x, y, z, angle, color) {

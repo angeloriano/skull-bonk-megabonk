@@ -3,10 +3,10 @@ import { fx } from '../fx/index.js';
 import { COLORS } from '../fx/presets.js';
 import { orbHalo, orbSpark, shieldHalo } from '../fx/shotfx.js';
 import { InstancedModel } from '../instancing.js';
-import { eachInRadius, lv } from './targeting.js';
+import { eachInRadius, lv, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 24, COUNT = [2, 3, 4, 5, 6], DMG = [9, 11, 13, 15, 18], SHIELD_TIME = 10;
+const MAX = 16, COUNT = [2, 3, 4, 5, 6], DMG = [9, 11, 13, 15, 18], SHIELD_TIME = 10;
 const GREEN = [0.15, 1.3, 0.55];
 
 export const orbs = {
@@ -29,10 +29,10 @@ export const orbs = {
     };
 
     const layout = w => {
-      const n = lv(COUNT, w.lv) + U.amount;
+      const n = Math.min(8, lv(COUNT, w.lv) + U.amount);
       used = 0;
-      fillRing(n, 3 * U.area, 2.6);
-      if (w.evo) fillRing(n, 5 * U.area, -1.8);
+      fillRing(n, Math.min(5.2, 3 * U.area), 2.6);
+      if (w.evo) fillRing(n, Math.min(6.8, 5 * U.area), -1.8);
       return used;
     };
 
@@ -55,13 +55,14 @@ export const orbs = {
       },
       sync(dt, time, w) {
         const count = layout(w);
-        while (trails.length < count) trails.push(fx.ribbons.trail(GREEN, 0.22));
+        while (trails.length < count) trails.push(fx.ribbons.trail(GREEN, 0.14));
+        const vs = visScale(U.area, 1.22);
         for (let i = 0; i < count; i++) {
           const x = slots[i * 4], y = slots[i * 4 + 1], z = slots[i * 4 + 2];
-          mesh.set(i, x, y, z, -slots[i * 4 + 3], U.area);
+          mesh.set(i, x, y, z, -slots[i * 4 + 3], vs);
           fx.ribbons.push(trails[i], x, y, z);
-          orbHalo(x, y, z, time, i, U.area, i >= count / 2 && w.evo);
-          if (!S.paused && Math.random() < 0.2) fx.glow.emit(x, y, z, 0, 0.8, 0, 0.4, 0.32, 0, COLORS.green);
+          orbHalo(x, y, z, time, i, vs, i >= count / 2 && w.evo);
+          if (!S.paused && Math.random() < 0.08) fx.glow.emit(x, y, z, 0, 0.8, 0, 0.32, 0.24, 0, COLORS.green);
         }
         if (w.evo && S.shield > 0) shieldHalo(S.x, S.y, S.z, time);
         mesh.commit(count);

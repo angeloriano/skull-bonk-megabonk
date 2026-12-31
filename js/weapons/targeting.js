@@ -43,3 +43,7 @@ export function eachInRadius(enemies, x, z, r, fn) {
 }
 
 export const lv = (table, level) => table[Math.min(table.length, level) - 1];
+
+// Caps visual mesh/FX scaling while keeping full gameplay area and damage radius.
+export const visScale = (s, max = 1.35, min = 0.78) => Math.min(max, min + (Math.max(0.5, s) - 1) * 0.28);
+export const visRad = (r, max = 5.5) => Math.min(max, r);

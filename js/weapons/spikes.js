@@ -4,10 +4,10 @@ import { fx } from '../fx/index.js';
 import { spikeErupt, spikeRise, spikeWarn } from '../fx/areafx.js';
 import { COLORS } from '../fx/presets.js';
 import { uploadFirst, writeTRS } from '../instancing.js';
-import { eachInRadius, lv } from './targeting.js';
+import { eachInRadius, lv, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 48, RANGE = 10, COOLDOWN = 2, WARN = 0.25, LIFE = 0.7;
+const MAX = 28, RANGE = 10, COOLDOWN = 2, WARN = 0.25, LIFE = 0.7;
 const COUNT = [2, 3, 4, 5, 6], DMG = [20, 26, 32, 40, 50];
 
 function spikeMesh(scene) {
@@ -55,14 +55,14 @@ export const spikes = {
           timer = (w.evo ? COOLDOWN * 0.8 : COOLDOWN) / U.rate;
           const targets = [];
           eachInRadius(enemies, S.x, S.z, RANGE, k => targets.push(k));
-          const n = Math.min(targets.length, lv(COUNT, w.lv) + U.amount + (w.evo ? 4 : 0));
+          const n = Math.min(targets.length, Math.min(7, lv(COUNT, w.lv) + U.amount + (w.evo ? 2 : 0)));
           for (let i = 0; i < n; i++) {
             const k = targets.splice(Math.floor(Math.random() * targets.length), 1)[0];
             addSpike(enemies.x[k], enemies.z[k]);
           }
           if (w.evo) {
-            for (let i = 0; i < 6; i++) {
-              const a = (i / 6) * Math.PI * 2;
+            for (let i = 0; i < 4; i++) {
+              const a = (i / 4) * Math.PI * 2;
               addSpike(S.x + Math.cos(a) * 3.5, S.z + Math.sin(a) * 3.5);
             }
           }
@@ -76,11 +76,12 @@ export const spikes = {
       },
       sync() {
         const m = mesh.instanceMatrix.array;
+        const vs = visScale(U.area, 1.22);
         let c = 0;
         for (const s of list) {
           if (s.t < WARN) continue;
           const p = (s.t - WARN) / LIFE, h = p > 0.7 ? (1 - p) / 0.3 : spikeRise(p / 0.2);
-          writeTRS(m, c++, s.x, s.y - 0.1, s.z, s.rot, 1.15 * U.area, Math.max(0.01, 1.35 * h * U.area));
+          writeTRS(m, c++, s.x, s.y - 0.1, s.z, s.rot, 0.95 * vs, Math.max(0.01, 1.1 * h * vs));
         }
         mesh.count = c;
         uploadFirst(mesh.instanceMatrix, c);

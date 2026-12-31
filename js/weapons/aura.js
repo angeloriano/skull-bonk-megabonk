@@ -36,8 +36,8 @@ export const aura = {
         const r = radius(w), y = map.groundAt(S.x, S.z) + 0.12;
         pulse = Math.max(0, pulse - dt * 5);
         auraSigil(S.x, y, S.z, r, time, pulse);
-        if (dt > 0 && Math.random() < (w.evo ? 0.8 : 0.5)) {
-          const a = Math.random() * Math.PI * 2, d = Math.random() * r;
+        if (dt > 0 && Math.random() < (w.evo ? 0.3 : 0.18)) {
+          const a = Math.random() * Math.PI * 2, d = Math.random() * Math.min(r, 5.5);
           auraMote(S.x + Math.cos(a) * d, y + 0.1, S.z + Math.sin(a) * d);
         }
       },

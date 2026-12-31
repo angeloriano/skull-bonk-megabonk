@@ -1,10 +1,10 @@
 import { hitBoss, hitEnemy } from '../combat.js';
 import { fx } from '../fx/index.js';
 import { InstancedModel } from '../instancing.js';
-import { eachInRadius, lv, nearestTarget } from './targeting.js';
+import { eachInRadius, lv, nearestTarget, visScale } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 32, COOLDOWN = 1.5, LIFE = 1.7, SPEED = 17;
+const MAX = 16, COOLDOWN = 1.5, LIFE = 1.7, SPEED = 17;
 const DMG = [16, 21, 27, 34, 42], COUNT = [1, 1, 2, 2, 3], SIZE = [1, 1.15, 1.3, 1.45, 1.6];
 const PURPLE = [0.85, 0.35, 1.4], CRIMSON = [1.5, 0.25, 0.55];
 
@@ -26,15 +26,16 @@ export const scythe = {
           const t = nearestTarget(enemies, boss, S, 20);
           const base = t ? Math.atan2(t[0] - S.x, t[1] - S.z) : S.face;
           if (t) aimed = base;
-          const n = lv(COUNT, w.lv) + U.amount + (w.evo ? 2 : 0);
+          const n = Math.min(6, lv(COUNT, w.lv) + U.amount + (w.evo ? 2 : 0));
           const size = lv(SIZE, w.lv) * U.area * (w.evo ? 1.35 : 1);
+          const vs = visScale(size, 1.3);
           sfx('boomerang', { rate: w.evo ? 0.72 : 0.92 });
           for (let i = 0; i < n && list.length < MAX; i++) {
             const a = base + (i - (n - 1) / 2) * 0.42;
             const col = w.evo ? CRIMSON : PURPLE;
             list.push({
               x: S.x, z: S.z, y: S.y + 1.2, a, vx: Math.sin(a) * SPEED, vz: Math.cos(a) * SPEED,
-              t: 0, size, hit: new Map(), trail: fx.ribbons.trail(col, 0.34 * size),
+              t: 0, size, hit: new Map(), trail: fx.ribbons.trail(col, 0.2 * vs),
             });
           }
         }
@@ -71,7 +72,7 @@ export const scythe = {
         return aimed;
       },
       sync(dt, time) {
-        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 24 + i, b.size * 1.45));
+        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 24 + i, visScale(b.size, 1.3) * 1.1));
         mesh.commit(list.length);
       },
     };

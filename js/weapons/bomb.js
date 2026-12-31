@@ -5,7 +5,7 @@ import { InstancedModel } from '../instancing.js';
 import { crowdedPoint, eachInRadius, lv } from './targeting.js';
 import { sfx } from '../audio/sfx.js';
 
-const MAX = 32, FLIGHT = 0.75, COOLDOWN = 2.6;
+const MAX = 16, FLIGHT = 0.75, COOLDOWN = 2.6;
 const FIRE = [1.8, 0.55, 0.06];
 const RADIUS = [3, 3.5, 4, 4.5, 5], DMG = [30, 38, 46, 56, 70], COUNT = [1, 1, 2, 2, 3];
 
@@ -42,7 +42,7 @@ export const bomb = {
       update(dt, w) {
         if ((timer -= dt) <= 0) {
           timer = COOLDOWN / U.rate;
-          const n = lv(COUNT, w.lv) + U.amount, before = list.length;
+          const n = Math.min(5, lv(COUNT, w.lv) + U.amount), before = list.length;
           for (let i = 0; i < n; i++) {
             const p = crowdedPoint(enemies, S, 16);
             if (p) lob(S.x, S.z, S.y + 1.6, p[0], p[1], lv(RADIUS, w.lv) * U.area, lv(DMG, w.lv), false);
@@ -54,11 +54,11 @@ export const bomb = {
           if (p >= 1) { blow(b, w.evo); list.splice(i, 1); continue; }
           b.x = b.x0 + (b.x1 - b.x0) * p; b.z = b.z0 + (b.z1 - b.z0) * p;
           b.y = b.y0 + (b.y1 - b.y0) * p + Math.sin(p * Math.PI) * (b.child ? 2.5 : 5);
-          if (Math.random() < 0.7) bombFuse(b.x, b.y, b.z);
+          if (Math.random() < 0.35) bombFuse(b.x, b.y, b.z);
         }
       },
       sync(dt, time) {
-        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 8 + i, b.child ? 0.7 : 1));
+        list.forEach((b, i) => mesh.set(i, b.x, b.y, b.z, time * 8 + i, b.child ? 0.55 : 0.82));
         mesh.commit(list.length);
       },
     };
