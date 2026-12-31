@@ -43,7 +43,7 @@ const freshMeta = () => ({
   charId: 'bonk',
   mapId: 'valley',
   tier: 1,
-  mathGrade: 'off',
+  mathGrade: 'ef6',
   unlockedChars: ['bonk', 'ignis'],
 });
 
@@ -51,6 +51,7 @@ function mergeMeta(base, saved) {
   return {
     ...base,
     ...saved,
+    mathGrade: saved.mathGrade || base.mathGrade,
     codex: { ...base.codex, ...(saved.codex || {}) },
     stats: { ...base.stats, ...(saved.stats || {}) },
     unlockedChars: Array.isArray(saved.unlockedChars) ? [...new Set([...base.unlockedChars, ...saved.unlockedChars])] : base.unlockedChars,

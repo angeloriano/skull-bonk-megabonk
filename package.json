@@ -1,6 +1,6 @@
 {
   "name": "skull-bonk-megabonk",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "description": "SKULL BONK - Edição Megabonk (PC Nativo em Português)",
   "main": "electron/main.cjs",
   "scripts": {

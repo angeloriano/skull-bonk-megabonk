@@ -5,8 +5,9 @@
   overflow-y: auto; touch-action: pan-y;
   background: linear-gradient(180deg, rgba(14, 10, 66, .85), rgba(14, 10, 66, .12) 34%, rgba(14, 10, 66, .3) 50%, rgba(14, 10, 66, .94) 82%);
 }
-.title-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.title-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
 .title-top .chip { margin-block: var(--edge) calc(var(--edge) + var(--lift)); }
+.mathchip { border-color: #5FE0FF; color: #D8FAFF; }
 .title-main { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 20px; min-height: 0; text-align: center; }
 .title-brand { display: flex; flex-direction: column; align-items: center; gap: 18px; }
 .tagline { max-width: 420px; padding: 6px 20px; font: 15px/22px var(--ff); color: var(--text); background: rgba(22, 17, 94, .82); text-wrap: balance; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }

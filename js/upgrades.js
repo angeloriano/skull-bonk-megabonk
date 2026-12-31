@@ -133,7 +133,7 @@ export function showLevelUp(onPick) {
     if (banishMode) { S.banished.add(o.key); S.banishes--; banishMode = false; draw(); return; }
     o.f();
     closeScreen('levelup');
-    if (S.mathGrade && S.mathGrade !== 'off' && S.lvl % 3 === 0) {
+    if (S.mathGrade && S.mathGrade !== 'off' && S.lvl >= 2 && S.lvl % 2 === 0) {
       askMathChallenge('level', ok => {
         if (ok) {
           o.f();

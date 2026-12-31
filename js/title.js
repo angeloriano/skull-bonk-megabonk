@@ -19,6 +19,8 @@ function refreshTitle() {
   const best = bestRecord();
   $('bestText').textContent = best.t > 0 ? t('ui.best', { t: fmt(best.t), k: best.kills }) : t('ui.bestNone');
   $('langName').textContent = LANGS.find(l => l.id === getLang())?.label ?? '';
+  const mg = getMeta().mathGrade || 'ef6';
+  if ($('mathChipName')) $('mathChipName').textContent = t(`math.grade.${mg}.name`);
   refreshSouls();
 }
 
@@ -102,7 +104,7 @@ function renderPrepare() {
     </button>`).join('');
 
   $('mathList').querySelectorAll('[data-grade]').forEach(b => {
-    b.onclick = () => { meta.mathGrade = b.dataset.grade; saveMeta(); sfx('ui_select'); renderPrepare(); };
+    b.onclick = () => { meta.mathGrade = b.dataset.grade; saveMeta(); sfx('ui_select'); refreshTitle(); renderPrepare(); };
   });
 
   // 4. Optional starting weapon override if Altar 'pick' is unlocked
@@ -148,6 +150,7 @@ export function initTitle(onStart) {
   $('playBtn').onclick = () => { enterFullscreen(); startFlow(onStart); };
   $('titleSettings').onclick = openSettings;
   $('langChip').onclick = openSettings;
+  if ($('mathChip')) $('mathChip').onclick = () => openPrepare(onStart);
   const quitBtn = $('quitDesktopBtn');
   if (quitBtn) {
     if (window.desktopApi?.quit) {
