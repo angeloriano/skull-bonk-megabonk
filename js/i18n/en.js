@@ -3,7 +3,7 @@ export default {
     play: 'Play', go: "Let's Bonk!", altar: 'Soul Altar', codex: 'Codex', settings: 'Settings', close: 'Close',
     resume: 'Resume', retry: 'Play again', menu: 'Main menu', endless: 'Keep going (Endless)', toAltar: 'Go to Altar',
     yes: 'Yes', no: 'No', howToPlay: 'How to play', credits: 'Credits',
-    resetData: 'Reset progress', pause: 'Pause', version: 'v2.1 Megabonk',
+    resetData: 'Reset progress', pause: 'Pause', version: 'v2.3 Megabonk + Math',
     quitDesktop: 'Quit to Desktop',
     tagline: 'Your skeleton fights on its own. Survive 10 minutes and beat the final boss to win!',
     best: 'Best {t} · {k} defeated', bestNone: 'No record yet', codexCount: '{n} / {total}',
@@ -37,7 +37,7 @@ export default {
   },
   prepare: {
     title: 'Prepare Run', sub: 'Choose your hero, map and threat tier',
-    chars: 'Character', maps: 'Map', tiers: 'Threat Tier', weapon: 'Starting Weapon (Altar)',
+    chars: 'Character', maps: 'Map', tiers: 'Threat Tier', math: 'Math Mode (Grade 6 to 12)', weapon: 'Starting Weapon (Altar)',
     unlockEarly: 'Or unlock for {n}',
   },
   char: {
@@ -79,7 +79,7 @@ export default {
       'Engine: three.js (MIT License)',
     ],
   },
-  hud: { lv: 'LV {n}', combo: 'COMBO', stage: 'STAGE {n}/{max}', endless: 'ENDLESS', curse: 'CURSE ×{n}' },
+  hud: { lv: 'LV {n}', combo: 'COMBO', stage: 'STAGE {n}/{max}', endless: 'ENDLESS', curse: 'CURSE ×{n}', genius: 'GENIUS MODE {s}s' },
   levelup: {
     sub: 'Pick one',
     title: 'Level up!', reroll: 'Reroll ({n})', banish: 'Banish ({n})', banishCancel: 'Cancel banish',
@@ -90,6 +90,7 @@ export default {
   results: {
     win: 'Victory!', lose: 'Game over', abandon: 'Run abandoned', record: 'New record!',
     unlockedChars: 'New Characters Unlocked!',
+    mathTitle: 'Math Performance', mathScore: 'Score', mathStreak: 'Best Streak', mathTopics: 'Topics practiced',
     time: 'Survived', level: 'Level', kills: 'Defeated', combo: 'Best combo', souls: 'Soul shards',
     damage: 'Damage by weapon', items: 'Items collected',
     cause: 'Cause of death', causeLine: 'Hit for {dmg} at {time}.', causeIn: 'Location: {region}.', spores: 'Poison spores', lava: 'Molten Lava', unknown: 'Unknown',
@@ -203,4 +204,28 @@ export default {
     heal: { name: 'Bone Milk', desc: 'Restores 50% HP' },
   },
   weaponStat: { dmg: 'Damage', radius: 'Range', count: 'Count', pierce: 'Pierce', size: 'Size', chains: 'Bounces', cooldown: 'Cooldown (s)' },
+  math: {
+    streakChip: 'STREAK ×{n}',
+    correctMsg: 'Spot on!',
+    wrongMsg: 'Close!',
+    chestBonus: 'SUPER CHEST! (+Luck, +15 HP, +18 XP)',
+    levelBonus: 'DOUBLE LEVEL BONUS! (+1 Reroll)',
+    bossShieldBroken: 'BOSS SHIELD SHATTERED!',
+    geniusActive: 'GENIUS MODE! (+35% Dmg · +20% Speed for 30s)',
+    reward: {
+      chest: 'CHEST CHALLENGE · SOLVE FOR HIGHER RARITY + HEAL!',
+      level: 'LEVEL BONUS · SOLVE FOR DOUBLE CARD + FREE REROLL!',
+      boss: 'BOSS BARRIER · SOLVE TO STUN & DEAL 22% HP!',
+    },
+    grade: {
+      off: { name: 'Off', short: 'Off', desc: 'Classic survival without math' },
+      ef6: { name: 'Grade 6', short: 'G6', desc: 'Order of ops, fractions & %' },
+      ef7: { name: 'Grade 7', short: 'G7', desc: 'Integers, 1st-deg eq & angles' },
+      ef8: { name: 'Grade 8', short: 'G8', desc: 'Powers, roots, % & geometry' },
+      ef9: { name: 'Grade 9', short: 'G9', desc: 'Pythagoras, quadratics & prob' },
+      em1: { name: 'Grade 10', short: 'G10', desc: 'Parabolas, AP, trig & sets' },
+      em2: { name: 'Grade 11', short: 'G11', desc: 'GP, logs, matrices & counting' },
+      em3: { name: 'Grade 12', short: 'G12', desc: 'Analytic geom, stats & poly' },
+    },
+  },
 };

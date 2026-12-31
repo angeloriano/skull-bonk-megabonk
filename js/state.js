@@ -10,6 +10,7 @@ export function resetState() {
     dead: false, paused: true, spawnAcc: 0, nextBoss: 120, region: null,
     combo: 0, comboT: 0, bestCombo: 0, levelPending: 0,
     charId: 'bonk', mapId: 'valley', tier: 1, unlockedThisRun: [],
+    mathGrade: 'off', mathAsked: 0, mathCorrect: 0, mathStreak: 0, mathBestStreak: 0, mathTopics: {}, geniusT: 0,
     stage: 1, maxStages: 1, stageT: 0, stageLimit: 240, stageBossSpawned: false, stagePortalOpen: false,
     bossCurse: 0, portalBonus: false,
     weapons: [{ id: 'bone', lv: 1, evo: false }], tomes: [], items: {}, banished: new Set(),

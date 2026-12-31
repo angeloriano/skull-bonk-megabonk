@@ -202,6 +202,7 @@ function reset() {
   S.charId = ch.id;
   S.mapId = mapDef.id;
   S.tier = tierDef.id;
+  S.mathGrade = meta.mathGrade || 'off';
   S.stage = 1;
   S.maxStages = tierDef.stages ?? 1;
   S.stageLimit = tierDef.stageSec ?? 240;

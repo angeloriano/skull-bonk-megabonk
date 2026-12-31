@@ -65,3 +65,27 @@ body.touch #cards .key { display: none; }
   #cards .card .tag { font-size: 12px; line-height: 18px; }
   #cards .card .lvpips u { height: 6px; }
 }
+
+/* Math Quiz Modal */
+#mathmodal .sheet > header { justify-content: space-between; gap: 10px; }
+.math-topic { padding: 3px 10px; border-radius: 999px; background: var(--ink-dk); border: 2px solid var(--mc, var(--gold)); color: var(--text); font: 13px/16px var(--ff); text-transform: uppercase; }
+.math-streak { font: 14px/18px var(--ff); color: var(--gold); }
+.math-body { display: flex; flex-direction: column; gap: 12px; }
+.math-timer { height: 10px; }
+.math-timer .fill { transition: transform .1s linear; }
+.math-reward { margin: 0; font: 13px/16px var(--ff); color: #5FE0FF; text-transform: uppercase; text-align: center; letter-spacing: 0.5px; }
+.math-prompt { margin: 4px 0; font: 22px/28px var(--ff); color: var(--text); text-align: center; background: var(--ink-dk); padding: 14px 16px; border-radius: 10px; border: 2px solid var(--indigo); }
+.math-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.math-opt { justify-content: flex-start; min-height: 54px; padding: 10px 14px; font-size: 18px; line-height: 22px; gap: 10px; }
+.math-opt .keycap { flex: none; }
+.math-opt.ok { --c: #2e8b57; --back: #70f090; color: #fff; }
+.math-opt.bad { --c: #8e2438; --back: #ff6b81; }
+.math-hint { margin: 0; padding: 10px 12px; border-radius: 8px; background: rgba(255, 101, 63, 0.16); border-left: 4px solid var(--coral); color: var(--text); font: 14px/19px var(--ff-sm); }
+.math-hint.ok { background: rgba(108, 224, 122, 0.16); border-left-color: #6CE07A; }
+body.touch .math-opt .keycap { display: none; }
+
+@media (max-width: 640px) {
+  .math-prompt { font-size: 18px; line-height: 24px; padding: 12px; }
+  .math-opts { grid-template-columns: 1fr; gap: 8px; }
+  .math-opt { min-height: 48px; font-size: 16px; justify-content: center; }
+}

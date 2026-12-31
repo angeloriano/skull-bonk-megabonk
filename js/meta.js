@@ -43,6 +43,7 @@ const freshMeta = () => ({
   charId: 'bonk',
   mapId: 'valley',
   tier: 1,
+  mathGrade: 'off',
   unlockedChars: ['bonk', 'ignis'],
 });
 

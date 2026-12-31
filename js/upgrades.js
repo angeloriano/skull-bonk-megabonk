@@ -1,8 +1,9 @@
 import { focusInitial } from './focus.js';
-import { $ } from './hud.js';
+import { $, showBanner } from './hud.js';
 import { icon } from './icons.js';
 import { t } from './i18n/index.js';
 import { RARITY } from './items.js';
+import { askMathChallenge } from './mathui.js';
 import { closeScreen, isOpen, openScreen } from './screens.js';
 import { S, U } from './state.js';
 import { MAX_TOME_LV, MAX_TOMES, ownedTome, TOME_BY_ID, TOMES } from './tomes.js';
@@ -132,7 +133,18 @@ export function showLevelUp(onPick) {
     if (banishMode) { S.banished.add(o.key); S.banishes--; banishMode = false; draw(); return; }
     o.f();
     closeScreen('levelup');
-    onPick();
+    if (S.mathGrade && S.mathGrade !== 'off' && S.lvl % 3 === 0) {
+      askMathChallenge('level', ok => {
+        if (ok) {
+          o.f();
+          S.rerolls++;
+          showBanner(t('math.levelBonus'), true);
+        }
+        onPick();
+      });
+    } else {
+      onPick();
+    }
   };
   $('rerollBtn').onclick = () => { if (S.rerolls > 0) { S.rerolls--; banishMode = false; draw(); } };
   $('banishBtn').onclick = () => { banishMode = !banishMode; draw(); };

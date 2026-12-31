@@ -5,6 +5,7 @@ import { $, fmt } from './hud.js';
 import { icon } from './icons.js';
 import { getLang, LANGS, t } from './i18n/index.js';
 import { MAPS, TIERS } from './maps.js';
+import { MATH_GRADES } from './mathquiz.js';
 import { altarLevel, buyCharacter, charProgress, getMeta, isCharUnlocked, saveMeta } from './meta.js';
 import { refreshSouls } from './metaui.js';
 import { bestRecord } from './results.js';
@@ -90,6 +91,18 @@ function renderPrepare() {
 
   $('tierList').querySelectorAll('[data-tier]').forEach(b => {
     b.onclick = () => { meta.tier = +b.dataset.tier; saveMeta(); sfx('ui_select'); renderPrepare(); };
+  });
+
+  // 3b. Math Grade selector (6th EF to 3rd EM)
+  const activeGrade = meta.mathGrade || 'off';
+  $('mathList').innerHTML = MATH_GRADES.map(g => `
+    <button type="button" class="card mathcard${activeGrade === g.id ? ' on' : ''}" data-grade="${g.id}" style="--rc:${g.color}">
+      <span class="t">${t(`math.grade.${g.id}.name`)}</span>
+      <span class="d">${t(`math.grade.${g.id}.desc`)}</span>
+    </button>`).join('');
+
+  $('mathList').querySelectorAll('[data-grade]').forEach(b => {
+    b.onclick = () => { meta.mathGrade = b.dataset.grade; saveMeta(); sfx('ui_select'); renderPrepare(); };
   });
 
   // 4. Optional starting weapon override if Altar 'pick' is unlocked

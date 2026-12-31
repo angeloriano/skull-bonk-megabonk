@@ -47,6 +47,13 @@
 .unlock-chip { display: inline-flex; align-items: center; gap: 10px; padding: 6px 12px; background: var(--ink-dk); border: 2px solid var(--rc, var(--gold)); border-radius: 8px; }
 .unlock-chip b { display: block; font: 15px/18px var(--ff); color: var(--text); }
 .unlock-chip small { display: block; font: 12px/15px var(--ff-sm); color: var(--text-3); }
+.math-report { margin: 0 4px 16px; padding: 12px 14px; background: rgba(95, 224, 255, 0.1); border: 2px solid #5FE0FF; border-radius: 10px; }
+.math-report h3 { margin: 0 0 8px; color: #5FE0FF; font: 16px/20px var(--ff); }
+.math-rep-stats { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 6px; }
+.math-rep-stats div { display: flex; flex-direction: column; gap: 2px; }
+.math-rep-stats span { font: 12px/15px var(--ff-sm); color: var(--text-3); }
+.math-rep-stats b { font: 19px/22px var(--ff-num); color: var(--gold); }
+.math-rep-topics { margin: 0; font: 13px/18px var(--ff-sm); color: var(--text-2); }
 
 @media (max-width: 640px) {
   .over-head { padding: 14px 12px 8px; }

@@ -66,6 +66,10 @@ body.touch #pause .body { padding-bottom: 24px; }
 .pickgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 8px 14px; }
 .pickgrid.chars { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 .pickgrid.maps, .pickgrid.tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pickgrid.mathgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 10px; }
+.mathcard { padding: 10px 12px; min-height: 0; align-items: flex-start; text-align: left; gap: 3px; }
+.mathcard .t { font-size: 15px; line-height: 18px; }
+.mathcard .d { font-size: 12px; line-height: 15px; }
 .pickgrid .card.on { --rc: var(--gold); --c: var(--indigo); }
 .charcard.locked { opacity: 0.85; --c: var(--ink-dk); }
 .charcard .tag { font-size: 11px; padding: 1px 8px; background: var(--ink-dk); color: var(--text-2); border-radius: 4px; }
@@ -79,6 +83,8 @@ body.touch #pause .body { padding-bottom: 24px; }
 
 @media (max-width: 640px) {
   #altarList, .pickgrid, .pickgrid.chars, .pickgrid.maps, .pickgrid.tiers { grid-template-columns: 1fr; }
+  .pickgrid.mathgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pickgrid.mathgrid .mathcard { display: flex; flex-direction: column; align-items: flex-start; padding: 8px 10px; }
   .alt .d { min-height: 0; }
   .pickgrid .card { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 3px 12px; padding: 10px 12px; align-items: center; text-align: left; }
   .pickgrid .card .ic { grid-row: 1 / span 5; width: 56px; height: 56px; }
@@ -92,6 +98,7 @@ body.touch #pause .body { padding-bottom: 24px; }
   #settings .tabs { padding-top: 8px; }
   .pickgrid.chars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pickgrid.maps, .pickgrid.tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pickgrid.mathgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #pause .sheet { width: min(640px, calc(100% - 8px)); }
   #pause .body { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 0 18px; }
   #pause .pause-actions { grid-column: 2; grid-row: 1 / 3; }

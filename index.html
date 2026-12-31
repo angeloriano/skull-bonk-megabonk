@@ -54,7 +54,7 @@
         <div id="dashChip" class="dashbadge ready" title="SHIFT"><span data-icon="dash"></span><span>SHIFT</span></div>
       </div>
       <div class="hud-tc">
-        <div class="stage-row"><span id="stageBadge" class="stagebadge">ESTÁGIO 1/1</span><span id="curseBadge" class="cursebadge hidden"></span></div>
+        <div class="stage-row"><span id="stageBadge" class="stagebadge">ESTÁGIO 1/1</span><span id="curseBadge" class="cursebadge hidden"></span><span id="mathBadge" class="mathbadge hidden"></span></div>
         <span id="timer">0:00</span>
         <div id="goal" aria-hidden="true"><div class="meter gold"><div id="goalFill" class="fill"></div></div><span data-icon="crown"></span></div>
         <div class="hud-counters">
@@ -206,6 +206,8 @@
       <div id="mapList" class="pickgrid maps"></div>
       <h3 class="prep-h" data-i18n="prepare.tiers"></h3>
       <div id="tierList" class="pickgrid tiers"></div>
+      <h3 class="prep-h" data-i18n="prepare.math"></h3>
+      <div id="mathList" class="pickgrid mathgrid"></div>
       <div id="prepareWeaponWrap" class="hidden">
         <h3 class="prep-h" data-i18n="prepare.weapon"></h3>
         <div id="prepareList" class="pickgrid"></div>
@@ -259,11 +261,25 @@
   </div>
 </div>
 
+<div id="mathmodal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <header><span id="mathTopic" class="math-topic"></span><span id="mathStreak" class="math-streak"></span></header>
+    <div class="body math-body">
+      <div class="meter gold math-timer"><div id="mathTimerFill" class="fill"></div></div>
+      <p id="mathReward" class="math-reward"></p>
+      <p id="mathPrompt" class="math-prompt"></p>
+      <div id="mathOpts" class="math-opts"></div>
+      <p id="mathHint" class="math-hint hidden"></p>
+    </div>
+  </div>
+</div>
+
 <div id="over" class="modal hidden" role="dialog" aria-modal="true">
   <div class="sheet wide">
     <div class="over-head"><div id="overRecord" class="ribbon hidden" data-i18n="results.record"></div><h2 id="overTitle"></h2></div>
     <div class="body">
       <section id="overUnlocks" class="unlocks-box hidden"></section>
+      <section id="overMath" class="math-report hidden"></section>
       <section id="overCause" class="cause hidden"></section>
       <div id="overStats" class="tiles"></div>
       <h3 data-i18n="results.danger"></h3><div id="overChart" class="chart"></div><p id="overCall" class="sub call-text"></p>

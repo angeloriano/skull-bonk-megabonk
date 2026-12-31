@@ -89,6 +89,19 @@ export function updateHud(S) {
       if (S.bossCurse) cb.textContent = t('hud.curse', { n: S.bossCurse });
     }
   }
+  const mb = el('mathBadge');
+  if (mb) {
+    const g = S.mathGrade && S.mathGrade !== 'off';
+    const gSec = Math.ceil(S.geniusT || 0);
+    const mKey = g ? `${S.mathGrade}:${S.mathCorrect}:${gSec}` : 'off';
+    if (changed('math', mKey)) {
+      mb.classList.toggle('hidden', !g);
+      if (g) {
+        mb.classList.toggle('genius', gSec > 0);
+        mb.textContent = gSec > 0 ? t('hud.genius', { s: gSec }) : `${t(`math.grade.${S.mathGrade}.short`)} ✓${S.mathCorrect || 0}`;
+      }
+    }
+  }
   if (changed('kills', S.kills)) {
     el('killCount').innerHTML = digits(S.kills);
     if (shown.killSeen) popKills();

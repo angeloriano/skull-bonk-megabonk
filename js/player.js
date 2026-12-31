@@ -166,8 +166,9 @@ export function createPlayer(gltf, scene) {
         speedGhost(S.x, S.y, S.z, 1);
       } else {
         const wade = S.grounded && map.waterAt(S.x, S.z) !== null ? WADE : 1;
-        vx = (-Math.sin(camYaw) * iy + Math.cos(camYaw) * ix) * U.speed * wade;
-        vz = (-Math.cos(camYaw) * iy - Math.sin(camYaw) * ix) * U.speed * wade;
+        const geniusSpd = S.geniusT > 0 ? 1.2 : 1;
+        vx = (-Math.sin(camYaw) * iy + Math.cos(camYaw) * ix) * U.speed * geniusSpd * wade;
+        vz = (-Math.cos(camYaw) * iy - Math.sin(camYaw) * ix) * U.speed * geniusSpd * wade;
       }
       pos.x = S.x + (vx + S.kbx) * dt; pos.z = S.z + (vz + S.kbz) * dt;
       const decay = Math.exp(-8 * dt);

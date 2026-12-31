@@ -54,12 +54,31 @@ function renderUnlockedChars(S) {
   }).join('')}</div>`;
 }
 
+function renderMathReport(S) {
+  const box = $('overMath');
+  if (!box) return;
+  const active = S.mathGrade && S.mathGrade !== 'off';
+  box.classList.toggle('hidden', !active);
+  if (!active) { box.innerHTML = ''; return; }
+  const asked = S.mathAsked || 0, correct = S.mathCorrect || 0;
+  const pct = asked ? Math.round((correct / asked) * 100) : 0;
+  const topics = Object.entries(S.mathTopics || {}).map(([k, n]) => `${k} (${n})`).join(' · ') || '—';
+  box.innerHTML = `
+    <h3>${t('results.mathTitle')} — ${t(`math.grade.${S.mathGrade}.name`)}</h3>
+    <div class="math-rep-stats">
+      <div><span>${t('results.mathScore')}</span><b>${correct} / ${asked} (${pct}%)</b></div>
+      <div><span>${t('results.mathStreak')}</span><b>×${S.mathBestStreak || 0}</b></div>
+    </div>
+    <p class="math-rep-topics"><b>${t('results.mathTopics')}:</b> ${topics}</p>`;
+}
+
 export function showResults(S, outcome, souls) {
   const record = saveBest(S);
   $('overTitle').textContent = t('results.' + outcome);
   $('overTitle').className = outcome;
   $('overRecord').classList.toggle('hidden', !record);
   renderUnlockedChars(S);
+  renderMathReport(S);
   $('overStats').innerHTML = statTiles(S, souls);
   $('overDmg').innerHTML = damageBars();
   $('overItems').innerHTML = itemSlots(S) || '<p class="sub">—</p>';

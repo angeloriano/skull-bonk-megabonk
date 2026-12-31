@@ -17,7 +17,9 @@
 .stage-row { display: flex; align-items: center; gap: 6px; }
 .stagebadge { padding: 2px 9px; border-radius: 999px; background: rgba(22, 17, 94, 0.85); border: 2px solid var(--gold); color: var(--gold); font: 12px/15px var(--ff-sm); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; text-shadow: 0 2px 0 var(--ink); }
 .cursebadge { padding: 2px 8px; border-radius: 999px; background: rgba(96, 12, 34, 0.9); border: 2px solid #FF4C6A; color: #FFD0DA; font: 11px/14px var(--ff-sm); font-weight: 800; text-transform: uppercase; }
-.cursebadge.hidden { display: none; }
+.cursebadge.hidden, .mathbadge.hidden { display: none; }
+.mathbadge { padding: 2px 8px; border-radius: 999px; background: rgba(20, 48, 88, 0.9); border: 2px solid #5FE0FF; color: #D8FAFF; font: 11px/14px var(--ff-sm); font-weight: 800; text-transform: uppercase; }
+.mathbadge.genius { background: rgba(90, 56, 8, 0.95); border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 12px rgba(255, 200, 92, 0.55); animation: pulse 0.9s ease-in-out infinite; }
 #timer { --stroke: 5px; font: 32px/32px var(--ff-num); color: var(--text); letter-spacing: 1px; }
 #timer.final { color: var(--coral); animation: pulse 1s ease-in-out infinite; }
 #goal { display: flex; align-items: center; gap: 4px; }

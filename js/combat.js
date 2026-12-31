@@ -20,7 +20,7 @@ export function tickCombat(dt) { stopCooldown -= dt; }
 
 function roll(base) {
   const crit = Math.random() < U.crit;
-  return { dmg: base * U.might * (crit ? U.critDmg : 1), crit };
+  return { dmg: base * U.might * (S.geniusT > 0 ? 1.35 : 1) * (crit ? U.critDmg : 1), crit };
 }
 
 function track(src, dmg, crit) {

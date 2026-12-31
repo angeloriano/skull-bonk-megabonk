@@ -46,7 +46,7 @@ export function createBoss(models, scene) {
   const hazards = [];
 
   const B = { on: false, kind: 'king', x: 0, z: 0, y: 0, hp: 0, max: 0, n: 0, flash: 0, state: 'gone', t: 0,
-    slammed: false, final: false, cursed: false, phase2: false, slams: 0, summonT: 0, specialT: 4, onSummon: null };
+    slammed: false, final: false, cursed: false, phase2: false, stun: 0, slams: 0, summonT: 0, specialT: 4, onSummon: null, onPhase2: null };
 
   const play = name => {
     const a = active.actions[name];
@@ -69,7 +69,7 @@ export function createBoss(models, scene) {
   const scale = () => (B.final ? FINAL_SCALE : SCALE) * (B.cursed ? 1.1 : 1);
 
   B.resetStage = () => {
-    B.on = false; B.final = false; B.cursed = false; B.phase2 = false;
+    B.on = false; B.final = false; B.cursed = false; B.phase2 = false; B.stun = 0;
     hazards.length = 0;
     enter('gone');
     for (const v of Object.values(variants)) v.root.visible = false;
@@ -90,6 +90,7 @@ export function createBoss(models, scene) {
     B.final = final;
     B.cursed = (S.bossCurse || 0) > 0;
     B.phase2 = false;
+    B.stun = 0;
     hazards.length = 0;
     const curseHp = 1 + 0.55 * (S.bossCurse || 0);
     B.max = B.hp = 900 * Math.max(1, B.n) * hpScaleAt(S.t) * (S.enemyHpMul ?? 1) * (final ? 2.5 : 1.15) * curseHp;
@@ -213,11 +214,19 @@ export function createBoss(models, scene) {
       if (B.t > DEATH_LINGER) { enter('gone'); active.root.visible = false; }
       return;
     }
+    if (B.stun > 0) {
+      B.stun = Math.max(0, B.stun - dt);
+      B.y = groundAt(B.x, B.z);
+      B.flash = Math.max(0, B.flash - dt);
+      flashCool -= dt;
+      return;
+    }
     if (!B.phase2 && B.hp > 0 && B.hp / B.max <= 0.6) {
       B.phase2 = true;
       fx.rings.ring(B.x, B.y, B.z, 9.5, [1, 0.35, 0.15], 0.65);
       sfx('boss_arrive');
       B.specialT = 0.8;
+      B.onPhase2?.();
     }
     if (B.final && (B.summonT -= dt) <= 0) { B.summonT = SUMMON_EVERY; B.onSummon?.(B.x, B.z); }
     if (B.state === 'roar' && B.t > ROAR_TIME) { enter('walk'); play('Walk'); }

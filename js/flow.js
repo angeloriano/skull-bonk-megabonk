@@ -19,6 +19,7 @@ import { logChest, logHurt, logKill, logMark } from './runlog.js';
 import { t } from './i18n/index.js';
 import { grantItem, rollItem, RARITY } from './items.js';
 import { MAP_BY_ID } from './maps.js';
+import { askMathChallenge } from './mathui.js';
 import { checkCharacterUnlocks, discover, recordStat } from './meta.js';
 import { S, U } from './state.js';
 import { showLevelUp } from './upgrades.js';
@@ -315,14 +316,14 @@ export function createFlow(w, onRunEnd) {
     for (const wp of S.weapons) { discover('w', wp.id); if (wp.evo) discover('e', wp.id); }
   }
 
-  function chestReward() {
+  function chestReward(bonusLuck = 0) {
     for (const wp of S.weapons) {
       const def = WEAPON_BY_ID[wp.id];
       if (def.evo && wp.lv >= 5 && !wp.evo && S.items[def.evo.item]) {
         return { kind: 'evo', rarity: 3, icon: def.icon, name: def.evo.name, desc: def.evo.desc, color: RARITY[3].color, apply: () => { wp.evo = true; } };
       }
     }
-    const item = rollItem(S, U.luck);
+    const item = rollItem(S, U.luck + bonusLuck);
     if (!item) return { kind: 'heal', rarity: 0, icon: 'meat', name: t('chest.meat.name'), desc: t('chest.meat.desc'), color: RARITY[0].color, rarityName: RARITY[0].name, apply: () => heal(S.maxHp) };
     return { kind: 'item', rarity: item.rarity, icon: item.icon, name: item.name, desc: item.desc,
       color: RARITY[item.rarity].color, rarityName: RARITY[item.rarity].name, apply: () => { grantItem(S, U, item); discover('i', item.id); } };
@@ -331,19 +332,36 @@ export function createFlow(w, onRunEnd) {
   function openChest(c) {
     S.paused = true;
     logChest();
-    sfx('chest_open');
-    const reward = chestReward();
-    chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx, c.landed);
-    after(CHEST_UI_DELAY, () => {
-      if (S.dead || S.ended) return;
-      S.paused = true;
-      showChestReward(reward, () => {
-        reward.apply();
-        if (reward.kind === 'evo') { showBanner(reward.name + '!', true); discoverWeapons(); recordStat('evolutions', 1); }
-        checkUnlocks();
-        renderInventory(S);
+    const runChest = bonusLuck => {
+      sfx('chest_open');
+      const reward = chestReward(bonusLuck);
+      chestBurst(c.x, c.y, c.z, reward.rarity, RARITY[reward.rarity].fx, c.landed);
+      after(CHEST_UI_DELAY, () => {
+        if (S.dead || S.ended) return;
+        S.paused = true;
+        showChestReward(reward, () => {
+          reward.apply();
+          if (reward.kind === 'evo') { showBanner(reward.name + '!', true); discoverWeapons(); recordStat('evolutions', 1); }
+          checkUnlocks();
+          renderInventory(S);
+        });
       });
-    });
+    };
+    if (S.mathGrade && S.mathGrade !== 'off') {
+      askMathChallenge('chest', ok => {
+        if (S.dead || S.ended) return;
+        if (ok) {
+          heal(15);
+          S.xp += 18;
+          showBanner(t('math.chestBonus'), true);
+          runChest(2.5);
+        } else {
+          runChest(0);
+        }
+      });
+    } else {
+      runChest(0);
+    }
   }
 
   function checkDeath() {
@@ -364,6 +382,10 @@ export function createFlow(w, onRunEnd) {
 
   function update(dt) {
     if (U.regen && !S.dead) S.hp = Math.min(S.maxHp, S.hp + U.regen * dt);
+    if (S.geniusT > 0 && !S.dead) {
+      S.geniusT = Math.max(0, S.geniusT - dt);
+      if (Math.random() < dt * 10) fx.glow.emit(S.x + (Math.random() - 0.5) * 1.4, S.y + 1.1, S.z + (Math.random() - 0.5) * 1.4, 0, 1.8, 0, 0.55, 0.35, 0, COLORS.gold);
+    }
     CHAR_BY_ID[S.charId]?.perTick?.(dt, S, U);
     if ((unlockT -= dt) <= 0) { unlockT = 1; checkUnlocks(); }
     const mapDef = MAP_BY_ID[S.mapId];
@@ -386,6 +408,20 @@ export function createFlow(w, onRunEnd) {
   boss.onSummon = (x, z) => {
     sfx('boss_summon', { x, z });
     for (let i = 0; i < 8; i++) enemies.spawn(S, x + (Math.random() - 0.5) * 8, z + (Math.random() - 0.5) * 8, 2 + Math.floor(Math.random() * 3));
+  };
+  boss.onPhase2 = () => {
+    if (!S.mathGrade || S.mathGrade === 'off' || S.dead || S.ended) return;
+    askMathChallenge('boss', ok => {
+      if (!ok || !boss.on || S.dead) return;
+      const dmg = Math.max(250, Math.round(boss.hp * 0.22));
+      boss.damage(dmg);
+      boss.stun = 2.6;
+      dmgNum(boss.x, boss.y + 3.8, boss.z, dmg, 'crit', true);
+      explosion(boss.x, boss.y + 1.5, boss.z, 5.5, COLORS.gold);
+      fx.rings.ring(boss.x, boss.y, boss.z, 8, COLORS.gold, 0.6);
+      showBanner(t('math.bossShieldBroken'), true);
+      sfx('evolve');
+    });
   };
 
   return {
