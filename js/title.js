@@ -1,5 +1,6 @@
 import { CHARACTERS } from './characters.js';
 import { arrowFocus, focusInitial } from './focus.js';
+import { enterFullscreen } from './fullscreen.js';
 import { $, fmt } from './hud.js';
 import { icon } from './icons.js';
 import { getLang, LANGS, t } from './i18n/index.js';
@@ -107,7 +108,7 @@ function renderPrepare() {
 
 function openPrepare(onGo) {
   renderPrepare();
-  $('prepareGo').onclick = () => { closeScreen('prepare'); onGo(); };
+  $('prepareGo').onclick = () => { enterFullscreen(); closeScreen('prepare'); onGo(); };
   openScreen('prepare');
 }
 
@@ -131,7 +132,7 @@ export function hideTitle() {
 
 export function initTitle(onStart) {
   registerScreen('prepare');
-  $('playBtn').onclick = () => startFlow(onStart);
+  $('playBtn').onclick = () => { enterFullscreen(); startFlow(onStart); };
   $('titleSettings').onclick = openSettings;
   $('langChip').onclick = openSettings;
   const quitBtn = $('quitDesktopBtn');

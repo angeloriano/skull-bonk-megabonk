@@ -32,6 +32,7 @@ import { initPause } from './pause.js';
 import { createPickups } from './pickups.js';
 import { createPlayer } from './player.js';
 import { resetRunlog, logSample } from './runlog.js';
+import { enterFullscreen } from './fullscreen.js';
 import { showResults } from './results.js';
 import { createView, followCamera, prewarm, snapCamera } from './scene.js';
 import { anyOpen, armBack, closeAll, closeScreen, initScreens, isOpen, onStackChange, registerScreen } from './screens.js';
@@ -362,8 +363,8 @@ function continueEndless() {
   begin();
 }
 
-$('retryBtn').onclick = () => transit('slash', () => startRun());
-$('continueBtn').onclick = () => transit('slash', continueEndless);
+$('retryBtn').onclick = () => { enterFullscreen(); transit('slash', () => startRun()); };
+$('continueBtn').onclick = () => { enterFullscreen(); transit('slash', continueEndless); };
 $('menuBtn').onclick = () => transit('jaws', toTitle);
 $('overAltarBtn').onclick = () => transit('crystals', () => { toTitle(); openAltar(); });
 

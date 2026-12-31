@@ -1,6 +1,7 @@
 import { applyVolumes } from './audio/engine.js';
 import { confirmDialog } from './confirm.js';
 import { $ } from './hud.js';
+import { toggleFullscreen } from './fullscreen.js';
 import { LANGS, setLang, t } from './i18n/index.js';
 import { resetMeta } from './meta.js';
 import { openScreen } from './screens.js';
@@ -44,13 +45,7 @@ export function initSettingsUi(autoQuality) {
   on('#settings [data-quality]', b => { settings.quality = b.dataset.quality === 'auto' ? null : b.dataset.quality; autoQuality.configure(); });
   on('#settings [data-lang]', b => { settings.lang = b.dataset.lang; setLang(settings.lang); });
   const fsBtn = $('fullscreenBtn');
-  if (fsBtn) {
-    fsBtn.onclick = () => {
-      if (window.desktopApi?.toggleFullscreen) window.desktopApi.toggleFullscreen();
-      else if (document.fullscreenElement) document.exitFullscreen?.();
-      else document.documentElement.requestFullscreen?.();
-    };
-  }
+  if (fsBtn) fsBtn.onclick = toggleFullscreen;
   initTabs($('settings'), 'game');
   $('howBtn').onclick = openTutorial;
   $('creditsBtn').onclick = () => { renderCredits(); openScreen('credits'); };

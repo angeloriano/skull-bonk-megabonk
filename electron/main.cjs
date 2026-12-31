@@ -64,6 +64,7 @@ async function createWindow() {
     height: 760,
     minWidth: 960,
     minHeight: 540,
+    fullscreen: process.env.SB_SMOKE !== '1',
     title: 'SKULL BONK — Edição Megabonk',
     backgroundColor: '#0E0A42',
     icon: path.join(APP_ROOT, 'icons', 'icon-512.png'),

@@ -4,7 +4,7 @@
   "description": "Roguelike 3D de sobrevivência estilo Megabonk em PT-BR.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "any",
   "background_color": "#16115E",
   "theme_color": "#16115E",
