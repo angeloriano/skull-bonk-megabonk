@@ -3,7 +3,7 @@ export default {
     play: 'Play', go: "Let's Bonk!", altar: 'Soul Altar', codex: 'Codex', settings: 'Settings', close: 'Close',
     resume: 'Resume', retry: 'Play again', menu: 'Main menu', endless: 'Keep going (Endless)', toAltar: 'Go to Altar',
     yes: 'Yes', no: 'No', howToPlay: 'How to play', credits: 'Credits',
-    resetData: 'Reset progress', pause: 'Pause', version: 'v2.4.2 Megabonk + Math',
+    resetData: 'Reset progress', pause: 'Pause', version: 'v2.4.3 Megabonk + Math',
     quitDesktop: 'Quit to Desktop',
     tagline: 'Your skeleton fights on its own. Survive 10 minutes and beat the final boss to win!',
     best: 'Best {t} · {k} defeated', bestNone: 'No record yet', codexCount: '{n} / {total}',

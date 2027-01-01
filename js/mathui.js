@@ -31,12 +31,18 @@ export function askMathChallenge(reason, onResolve) {
   const q = generateQuestion(S.mathGrade);
   const gradeColor = MATH_GRADE_BY_ID[S.mathGrade]?.color || '#FFC85C';
 
+  const sheet = $('mathmodal')?.querySelector('.sheet');
+  sheet?.classList.remove('ans-ok', 'ans-bad');
+
   $('mathTopic').textContent = `${t(`math.grade.${S.mathGrade}.short`)} · ${q.topic}`;
   $('mathTopic').style.setProperty('--mc', gradeColor);
   $('mathReward').textContent = t(`math.reward.${reason}`);
   $('mathPrompt').textContent = q.prompt;
-  $('mathHint').textContent = '';
-  $('mathHint').classList.add('hidden');
+  const hintEl = $('mathHint');
+  hintEl.textContent = '';
+  hintEl.classList.add('hidden');
+  hintEl.classList.remove('ok');
+  hintEl.onclick = null;
   $('mathStreak').textContent = S.mathStreak > 0 ? t('math.streakChip', { n: S.mathStreak }) : '';
 
   const optsEl = $('mathOpts');
@@ -47,6 +53,7 @@ export function askMathChallenge(reason, onResolve) {
   if (bar) bar.style.transform = 'scaleX(1)';
 
   let resolved = false;
+  let closeTimer = 0;
   const finish = ok => {
     if (resolved) return;
     resolved = true;
@@ -66,10 +73,16 @@ export function askMathChallenge(reason, onResolve) {
     } else {
       S.mathStreak = 0;
     }
-    setTimeout(() => {
+    const closeNow = () => {
+      if (!closeTimer) return;
+      clearTimeout(closeTimer);
+      closeTimer = 0;
+      hintEl.onclick = null;
       closeScreen('mathmodal');
       onResolve(ok);
-    }, ok ? 650 : 1250);
+    };
+    hintEl.onclick = closeNow;
+    closeTimer = setTimeout(closeNow, ok ? 750 : 2200);
   };
 
   activeHandler = idx => {
@@ -79,9 +92,11 @@ export function askMathChallenge(reason, onResolve) {
     const ok = idx === q.answerIdx;
     if (idx >= 0 && buttons[idx]) buttons[idx].classList.add(ok ? 'ok' : 'bad');
     if (!ok && buttons[q.answerIdx]) buttons[q.answerIdx].classList.add('ok');
-    $('mathHint').textContent = ok ? t('math.correctMsg') : `${t('math.wrongMsg')} ${q.hint}`;
-    $('mathHint').classList.remove('hidden');
-    $('mathHint').classList.toggle('ok', ok);
+    sheet?.classList.add(ok ? 'ans-ok' : 'ans-bad');
+    hintEl.textContent = ok ? `✓ ${t('math.correctMsg')}` : `✕ ${t('math.wrongMsg')} ${q.hint}`;
+    hintEl.classList.remove('hidden');
+    hintEl.classList.toggle('ok', ok);
+    hintEl.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
     sfx(ok ? 'reward_rare' : 'ui_deny');
     finish(ok);
   };
